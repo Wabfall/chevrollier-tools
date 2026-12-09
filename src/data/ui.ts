@@ -18,12 +18,15 @@ export const ui = {
       fr: "Des choses que j'ai construites, et qui tournent.",
     } as Bil,
     lede: {
-      en: "Side projects running in production. One of them you can try right now, without asking anyone — start there.",
-      fr: "Des projets personnels en production. Un seul s'essaie tout de suite, sans rien demander — commence par celui-là.",
+      en: "Side projects running in production. Start with GameUnite, my game launcher, now in public beta.",
+      fr: "Des projets personnels en production. Commence par GameUnite, mon lanceur de jeux, en bêta publique.",
     } as Bil,
   },
   featured: {
     try: { en: "Try it now", fr: "Essayer maintenant" } as Bil,
+  },
+  alsoLive: {
+    heading: { en: "Also online", fr: "Aussi en ligne" } as Bil,
   },
   coming: {
     heading: { en: "Coming here soon", fr: "Bientôt accessibles ici" } as Bil,

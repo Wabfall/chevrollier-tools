@@ -19,7 +19,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
               : "border-amber-200 bg-amber-50 text-amber-700"
           }`}
         >
-          {isLive ? ui.live.badge[lang] : ui.coming.badge[lang]}
+          {isLive ? (tool.badge ?? ui.live.badge)[lang] : ui.coming.badge[lang]}
         </span>
       </div>
 
@@ -42,7 +42,7 @@ export default function ToolCard({ tool }: { tool: Tool }) {
             href={tool.href}
             className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-indigo-700"
           >
-            {ui.featured.try[lang]}
+            {(tool.cta ?? ui.featured.try)[lang]}
             <ArrowUpRight size={13} />
           </a>
         )}
