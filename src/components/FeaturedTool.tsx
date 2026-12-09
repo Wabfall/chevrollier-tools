@@ -4,12 +4,13 @@ import { useLang } from "../lib/lang";
 import { ui } from "../data/ui";
 import SourceBadge from "./SourceBadge";
 
-export default function FeaturedTool({ tool }: { tool: Tool }) {
+/** A tool in the spotlight: text on one side, its screenshot on the other (`flip` puts the image first). */
+export default function FeaturedTool({ tool, flip = false }: { tool: Tool; flip?: boolean }) {
   const { lang } = useLang();
 
   return (
-    <section className="grid gap-6 rounded-xl border border-indigo-200 bg-white p-6 shadow-[0_2px_12px_rgba(99,102,241,0.09)] md:grid-cols-[1.1fr_0.9fr]">
-      <div className="flex flex-col">
+    <section className={`grid gap-6 rounded-xl border border-indigo-200 bg-white p-6 shadow-[0_2px_12px_rgba(99,102,241,0.09)] ${flip ? "md:grid-cols-[0.9fr_1.1fr]" : "md:grid-cols-[1.1fr_0.9fr]"}`}>
+      <div className={`flex flex-col ${flip ? "md:order-2" : ""}`}>
         <div className="mb-2.5 flex flex-wrap items-center gap-2.5">
           <h2 className="text-lg font-bold tracking-tight">{tool.name}</h2>
           <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
@@ -46,7 +47,7 @@ export default function FeaturedTool({ tool }: { tool: Tool }) {
         href={tool.href}
         tabIndex={-1}
         aria-hidden="true"
-        className="block overflow-hidden rounded-lg border border-slate-200"
+        className={`block overflow-hidden rounded-lg border border-slate-200 ${flip ? "md:order-1" : ""}`}
       >
         <img
           src={tool.screenshot}

@@ -51,7 +51,7 @@ export const tools: Tool[] = [
     id: "linkedin-post-generator",
     name: "LinkedIn Post Generator",
     status: "live",
-    featured: false,
+    featured: true,
     href: "https://tools.chevrollier.dev/linkedin-post-generator",
     summary: {
       en: "Turns text and a few images into a pixel-perfect LinkedIn post visual, rendered server-side as a PNG. Markdown, emoji, platform-native typography and image galleries included. Free to try, no account.",
