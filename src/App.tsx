@@ -9,7 +9,7 @@ import Footer from "./components/Footer";
 
 function Page() {
   const { lang } = useLang();
-  const featured = tools.find((t) => t.featured);
+  const featured = tools.filter((t) => t.featured);
   const live = tools.filter((t) => !t.featured && t.status === "live");
   const coming = tools.filter((t) => !t.featured && t.status !== "live");
 
@@ -18,7 +18,13 @@ function Page() {
       <Navbar />
       <main className="mx-auto max-w-5xl px-6">
         <Hero />
-        {featured && <FeaturedTool tool={featured} />}
+        {featured.length > 0 && (
+          <div className="grid gap-6">
+            {featured.map((t, i) => (
+              <FeaturedTool key={t.id} tool={t} flip={i % 2 === 1} />
+            ))}
+          </div>
+        )}
 
         {[
           { list: live, heading: ui.alsoLive.heading },

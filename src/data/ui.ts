@@ -18,8 +18,8 @@ export const ui = {
       fr: "Des choses que j'ai construites, et qui tournent.",
     } as Bil,
     lede: {
-      en: "Side projects running in production. Start with GameUnite, my game launcher, now in public beta.",
-      fr: "Des projets personnels en production. Commence par GameUnite, mon lanceur de jeux, en bêta publique.",
+      en: "Side projects running in production. Two are online today: GameUnite, my game launcher in public beta, and LinkedIn Post Generator, to try right now without an account.",
+      fr: "Des projets personnels en production. Deux sont en ligne aujourd'hui : GameUnite, mon lanceur de jeux en bêta publique, et LinkedIn Post Generator, à essayer tout de suite sans compte.",
     } as Bil,
   },
   featured: {

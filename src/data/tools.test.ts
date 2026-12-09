@@ -35,8 +35,10 @@ describe("catalogue d'outils", () => {
     }
   });
 
-  it("ne met en vedette qu'un seul outil", () => {
-    expect(tools.filter((t) => t.featured)).toHaveLength(1);
+  it("met en vedette au moins un outil, et seulement des outils en ligne", () => {
+    const featured = tools.filter((t) => t.featured);
+    expect(featured.length).toBeGreaterThan(0);
+    for (const t of featured) expect(t.status, t.id).toBe("live");
   });
 
   it("n'a pas d'identifiant en double", () => {
