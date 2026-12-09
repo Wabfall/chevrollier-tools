@@ -23,7 +23,7 @@
 <link rel="icon" href="assets/logo/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/logo/icon-180.png">
 <link rel="preload" href="assets/fonts/inter-tight-latin-900-italic.woff2" as="font" type="font/woff2" crossorigin>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GameUnite","applicationCategory":"GameApplication","operatingSystem":"Windows, macOS, Linux & Steam Deck, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","softwareVersion":"0.5.0-rc.1","description":"Free couch launcher for PC games and emulators, built for a controller. Steam, Epic, GOG and your retro collection in one place. Windows, macOS, Linux, Android.","url":"https://tools.chevrollier.dev/gameunite/"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"GameUnite","applicationCategory":"GameApplication","operatingSystem":"Windows, macOS, Linux & Steam Deck, Android","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://www.gnu.org/licenses/gpl-3.0.html","softwareVersion":"0.5.0-rc.2","description":"Free couch launcher for PC games and emulators, built for a controller. Steam, Epic, GOG and your retro collection in one place. Windows, macOS, Linux, Android.","url":"https://tools.chevrollier.dev/gameunite/"}</script>
 <script>
   // A French reader who never chose English lands on the French page. The choice is shared with the hub (key "lang").
   try { var l = localStorage.getItem("lang"); if (l === "fr" || (!l && /^fr\b/i.test(navigator.language || ""))) location.replace("fr/" + location.hash); } catch (e) {}
@@ -177,7 +177,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 18px; }
   <a class="brand" href="./" aria-label="GameUnite"><img src="assets/logo/wordmark.png" alt="GameUnite" width="119" height="30"></a>
   <nav class="links" aria-label="GameUnite">
     <a href="#features">Features</a><a href="#platforms">Platforms</a><a href="#faq">FAQ</a>
-    
+    <a href="https://github.com/Wabfall/GameUnite">GitHub</a>
     <a class="lang" href="fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a>
   </nav>
 </div></header>
@@ -185,7 +185,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 18px; }
 <main id="main">
 <section class="hero" aria-labelledby="h1"><div class="wrap">
   <div>
-    <span class="pill"><i></i>Public beta · 0.5.0-rc.1</span>
+    <span class="pill"><i></i>Public beta · 0.5.0-rc.2</span>
     <h1 id="h1">All your games.<span>One couch.</span></h1>
     <p class="sub">GameUnite brings your Steam, Epic and GOG games and your retro collection together in one controller-first launcher, and sets up the emulators for you.</p>
     <div class="ctas">
@@ -212,7 +212,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 18px; }
 
 <section aria-label="Features"><div class="wrap">
 <article class="pillar" style="--c:#4fc3c9">
-    <div><span class="kicker"><i></i>One library</span><h3>Every game you own, together</h3><p>Steam, Epic Games, GOG, Ubisoft Connect, EA app, Battle.net and Xbox app games sit in the same rows as your retro collection: 190+ systems recognised from your own files. Already using ES-DE, RetroBat, LaunchBox, Pegasus or Playnite? Bring your library along.</p></div>
+    <div><span class="kicker"><i></i>One library</span><h3>Every game you own, together</h3><p>Steam, Epic Games, GOG, Ubisoft Connect, EA app, Battle.net, Xbox app, Amazon Games, itch.io and 20+ more launchers' games sit in the same rows as your retro collection: 190+ systems recognised from your own files. Already using ES-DE, RetroBat, LaunchBox, Pegasus or Playnite? Bring your library along.</p></div>
     <div class="visual"><div class="shot"><img class="" src="assets/img/consoles-en-1600.jpg" srcset="assets/img/consoles-en-960.jpg 960w, assets/img/consoles-en-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 900px" alt="Every game you own, together" loading="lazy" decoding="async" width="1600" height="900"></div></div>
   </article>
 <article class="pillar" style="--c:#c04fbf">
@@ -220,7 +220,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 18px; }
     <div class="visual"><div class="shot"><img class="" src="assets/img/game-page-still-en-1600.jpg" srcset="assets/img/game-page-still-en-960.jpg 960w, assets/img/game-page-still-en-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 900px" alt="Grab the controller. That's it." loading="lazy" decoding="async" width="1600" height="900"></div></div>
   </article>
 <article class="pillar" style="--c:#45b26b">
-    <div><span class="kicker"><i></i>Interface</span><h3>Made for the TV</h3><p>Full-screen backdrops, video previews, rows of covers and rich game pages, all driven by an Xbox, PlayStation or Switch Pro controller with the right button glyphs. 3,000 games scroll at 60 fps.</p></div>
+    <div><span class="kicker"><i></i>Interface</span><h3>Made for the TV</h3><p>Full-screen backdrops, video previews, rows of covers and rich game pages, all driven by an Xbox, PlayStation, Switch Pro, GameCube or 8BitDo controller with the right button glyphs. 3,000 games scroll at 60 fps.</p></div>
     <div class="visual"><div class="shot"><img class="" src="assets/img/home-browse-en-1600.jpg" srcset="assets/img/home-browse-en-960.jpg 960w, assets/img/home-browse-en-1600.jpg 1600w" sizes="(max-width: 900px) 100vw, 900px" alt="Made for the TV" loading="lazy" decoding="async" width="1600" height="900"></div></div>
   </article>
 <article class="pillar" style="--c:#d9b23a">
@@ -237,12 +237,12 @@ footer .row { display: flex; flex-wrap: wrap; gap: 18px; }
 
 <section id="features" aria-labelledby="features-t"><div class="wrap">
   <h2 id="features-t">And everything you'd expect from a good launcher</h2>
-  <div class="grid"><div class="card"><h3>Controller first</h3><p>Xbox, PlayStation and Switch Pro pads with the right button glyphs. Keyboard and mouse work too.</p></div><div class="card"><h3>Fast on big libraries</h3><p>3,000 games at 60 fps, start-up under 2 seconds.</p></div><div class="card"><h3>Every PC store, one library</h3><p>Steam, Epic, GOG, Ubisoft Connect, EA app, Battle.net and Xbox app games, installed or owned.</p></div><div class="card"><h3>Your retro collection, next to your PC games</h3><p>190+ systems recognised from your own files, per-system and per-game emulator choice.</p></div><div class="card"><h3>It sets up the emulators for you</h3><p>Installs 19 open-source emulators with verified downloads, sets up pads for players 1 to 4, graphics and RetroAchievements before each launch.</p></div><div class="card"><h3>Nothing it can't undo</h3><p>Every setting it writes is tracked; one command puts the original files back.</p></div><div class="card"><h3>A setup that asks how you play</h3><p>The first run asks how you play and sets up only that.</p></div><div class="card"><h3>Bring your existing library</h3><p>Optional import from ES-DE, RetroBat, LaunchBox, Pegasus and Playnite, and two-way sync with ES-DE.</p></div><div class="card"><h3>Covers, videos and manuals</h3><p>Built-in scraper (ScreenScraper, LaunchBox, libretro), PDF manuals readable with the pad.</p></div><div class="card"><h3>Same launcher on Android<span class="badge">beta</span></h3><p>Handhelds, phones and TV boxes, with touch support and native Android games.</p></div><div class="card"><h3>Steam Deck Gaming Mode<span class="badge">beta</span></h3><p>AppImage that runs in Gaming Mode.</p></div><div class="card"><h3>Play from another room<span class="badge">beta</span></h3><p>GameUnite as a streaming host, with Moonlight clients on desktop and Android.</p></div><div class="card"><h3>Make it yours</h3><p>Themes you can duplicate and edit, a composable home screen, kid and kiosk modes.</p></div><div class="card"><h3>Sign in from your phone</h3><p>Steam and RetroAchievements sign-in with a QR code: no typing with a pad.</p></div><div class="card"><h3>14 languages</h3><p>English and French reviewed; 12 more in beta until a native speaker reads them.</p></div><div class="card"><h3>No account. No tracking.</h3><p>No telemetry, no analytics, passwords in your system's keychain.</p></div><div class="card"><h3>Free and open source</h3><p>GPL-3.0. No paid tier, no ads, ever.</p></div><div class="card"><h3>Hackable</h3><p>Event scripts and a command line for your own tools.</p></div></div>
+  <div class="grid"><div class="card"><h3>Controller first</h3><p>Xbox, PlayStation, Switch Pro, GameCube and 8BitDo pads with the right button glyphs, or your own mapping. Keyboard and mouse work too.</p></div><div class="card"><h3>Fast on big libraries</h3><p>3,000 games at 60 fps, start-up under 2 seconds.</p></div><div class="card"><h3>Every PC store, one library</h3><p>Steam, Epic, GOG, Ubisoft Connect, EA app, Battle.net, Xbox app, Amazon Games, itch.io and 20+ more launchers, installed or owned.</p></div><div class="card"><h3>Your retro collection, next to your PC games</h3><p>190+ systems recognised from your own files, per-system and per-game emulator choice.</p></div><div class="card"><h3>It sets up the emulators for you</h3><p>Installs 19 open-source emulators with verified downloads, sets up pads for players 1 to 4, graphics and RetroAchievements before each launch.</p></div><div class="card"><h3>Nothing it can't undo</h3><p>Every setting it writes is tracked; one command puts the original files back.</p></div><div class="card"><h3>A setup that asks how you play</h3><p>The first run asks how you play and sets up only that.</p></div><div class="card"><h3>Bring your existing library</h3><p>Optional import from ES-DE, RetroBat, LaunchBox, Pegasus and Playnite, and two-way sync with ES-DE.</p></div><div class="card"><h3>Covers, videos and manuals</h3><p>Built-in scraper (ScreenScraper, LaunchBox, libretro), PDF manuals readable with the pad.</p></div><div class="card"><h3>Same launcher on Android<span class="badge">beta</span></h3><p>Handhelds, phones and TV boxes, with touch support and native Android games.</p></div><div class="card"><h3>Steam Deck Gaming Mode<span class="badge">beta</span></h3><p>AppImage that runs in Gaming Mode.</p></div><div class="card"><h3>Play from another room<span class="badge">beta</span></h3><p>GameUnite as a streaming host, with Moonlight clients on desktop and Android.</p></div><div class="card"><h3>Make it yours</h3><p>Themes you can duplicate and edit, a composable home screen, kid and kiosk modes.</p></div><div class="card"><h3>Sign in from your phone</h3><p>Steam and RetroAchievements sign-in with a QR code: no typing with a pad.</p></div><div class="card"><h3>14 languages</h3><p>English and French reviewed; 12 more in beta until a native speaker reads them.</p></div><div class="card"><h3>No account. No tracking.</h3><p>No telemetry, no analytics, passwords in your system's keychain.</p></div><div class="card"><h3>Free and open source</h3><p>GPL-3.0. No paid tier, no ads, ever.</p></div><div class="card"><h3>Hackable</h3><p>Event scripts and a command line for your own tools.</p></div></div>
 </div></section>
 
 <section id="platforms" aria-labelledby="platforms-t"><div class="wrap">
   <h2 id="platforms-t">Pick your screen</h2>
-  <div class="plats"><div class="plat"><h3>Windows</h3><p class="muted">Windows 10/11 (x64), per-user installer</p><span class="file">GameUnite_0.5.0-rc.1_x64-setup.exe</span><span class="soon">Available at launch</span><p class="note">Not code-signed yet: SmartScreen asks once</p></div><div class="plat"><h3>macOS</h3><p class="muted">macOS 13+, one universal app (Apple Silicon and Intel)</p><span class="file">GameUnite_0.5.0-rc.1_universal.dmg</span><span class="soon">Available at launch</span><p class="note">Not notarized: “Open Anyway” once in Privacy &amp; Security</p></div><div class="plat"><h3>Linux &amp; Steam Deck</h3><p class="muted">AppImage, Steam Deck Gaming Mode</p><span class="file">GameUnite_0.5.0-rc.1_amd64.AppImage</span><span class="soon">Available at launch</span><p class="note">Not tested on a real Steam Deck yet</p></div><div class="plat"><h3>Android</h3><p class="muted">Handhelds, phones, foldables, tablets and TV boxes (arm64)</p><span class="file">GameUnite-0.5.0-rc.1-arm64.apk</span><span class="soon">Available at launch</span><p class="note">Install from GitHub or Obtainium (not on the Play Store)</p></div></div>
+  <div class="plats"><div class="plat"><h3>Windows</h3><p class="muted">Windows 10/11 (x64), per-user installer</p><span class="file">GameUnite_0.5.0-rc.2_x64-setup.exe</span><span class="soon">Available at launch</span><p class="note">Not code-signed yet: SmartScreen asks once</p></div><div class="plat"><h3>macOS</h3><p class="muted">macOS 13+, one universal app (Apple Silicon and Intel)</p><span class="file">GameUnite_0.5.0-rc.2_universal.dmg</span><span class="soon">Available at launch</span><p class="note">Not notarized: “Open Anyway” once in Privacy &amp; Security</p></div><div class="plat"><h3>Linux &amp; Steam Deck</h3><p class="muted">AppImage, Steam Deck Gaming Mode</p><span class="file">GameUnite_0.5.0-rc.2_amd64.AppImage</span><span class="soon">Available at launch</span><p class="note">Not tested on a real Steam Deck yet</p></div><div class="plat"><h3>Android</h3><p class="muted">Handhelds, phones, foldables, tablets and TV boxes (arm64)</p><span class="file">GameUnite-0.5.0-rc.2-arm64.apk</span><span class="soon">Available at launch</span><p class="note">Install from GitHub or Obtainium (not on the Play Store)</p></div></div>
 </div></section>
 
 <section aria-labelledby="trust-t"><div class="wrap">
@@ -258,15 +258,15 @@ footer .row { display: flex; flex-wrap: wrap; gap: 18px; }
   <details><summary>Do I need ES-DE, EmuDeck or anything else first?</summary><p>No. GameUnite recognises your games on its own. If you already use ES-DE, RetroBat, LaunchBox, Pegasus or Playnite, you can import your library, and keep it in sync with ES-DE if you like.</p></details>
   <details><summary>Will it mess up my emulator settings?</summary><p>Every key it writes is tracked, a value you changed by hand is left alone, and <code>gameunite --release</code> puts the original files back.</p></details>
   <details><summary>Why does Windows or macOS warn me when I install it?</summary><p>The installers are not code-signed yet (certificates cost money and GameUnite is free). On Windows choose “More info” then “Run anyway”; on macOS, “Open Anyway” in Privacy &amp; Security, once.</p></details>
-  <details><summary>Is it finished?</summary><p>It is a public beta (0.5.0-rc.1). Windows, macOS and Android are tested on real hardware; Linux is tested in a container and the Steam Deck not yet. Found a bug? Open an issue on GitHub.</p></details>
+  <details><summary>Is it finished?</summary><p>It is a public beta (0.5.0-rc.2). Windows, macOS and Android are tested on real hardware; Linux is tested in a container and the Steam Deck not yet. Found a bug? Open an issue on GitHub.</p></details>
   <details><summary>Does it collect data?</summary><p>No. It only connects to the network for what you use: update checks, the scraper, your store accounts and emulator downloads.</p></details>
   <details><summary>Can I help?</summary><p>Yes! Twelve of the fourteen languages were translated without a native speaker: reading one is the most useful thing you can do. Code, themes and bug reports are welcome too.</p></details>
 </div></section>
 
 <section id="notify"><div class="wrap"><div class="notify">
   <h2>Be there for launch day</h2>
-  <p>GameUnite goes public soon. Follow Wabfall on GitHub to get the first release.</p>
-  <div class="ctas"><a class="btn primary" href="https://github.com/Wabfall">Follow on GitHub</a></div>
+  <p>The first release is coming soon. The code is already on GitHub: star the repository to hear when it ships.</p>
+  <div class="ctas"><a class="btn primary" href="https://github.com/Wabfall/GameUnite">See the GitHub repository</a></div>
 </div></div></section>
 </main>
 
@@ -276,7 +276,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 18px; }
   <p>GameUnite does not download, provide or manage games, ROMs or BIOS files. It only launches what you already own. GameUnite is not affiliated with ES-DE, Valve, Epic Games, Ubisoft, ScreenScraper, LaunchBox or libretro. All trademarks belong to their respective owners.</p>
   <div class="row">
     <a href="https://tools.chevrollier.dev/">More tools by the same maker</a>
-    
+    <a href="https://github.com/Wabfall/GameUnite">Source code</a>
     <a href="fr/" hreflang="fr" data-lang="fr">Français</a>
   </div>
 </div></footer>
