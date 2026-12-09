@@ -13,7 +13,7 @@ export default function FeaturedTool({ tool }: { tool: Tool }) {
         <div className="mb-2.5 flex flex-wrap items-center gap-2.5">
           <h2 className="text-lg font-bold tracking-tight">{tool.name}</h2>
           <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700">
-            {ui.live.badge[lang]}
+            {(tool.badge ?? ui.live.badge)[lang]}
           </span>
         </div>
 
@@ -35,7 +35,7 @@ export default function FeaturedTool({ tool }: { tool: Tool }) {
             href={tool.href}
             className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-indigo-700"
           >
-            {ui.featured.try[lang]}
+            {(tool.cta ?? ui.featured.try)[lang]}
             <ArrowUpRight size={14} />
           </a>
           <SourceBadge source={tool.source} />
