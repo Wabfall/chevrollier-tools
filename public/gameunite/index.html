@@ -147,6 +147,7 @@ nav.top .menu .x { display: none; } nav.top.open .menu .x { display: block; } na
 .row::-webkit-scrollbar { display: none; }
 .cover { flex: none; width: clamp(118px, 12.5vw, 172px); aspect-ratio: 3 / 4; border-radius: 12px; position: relative; overflow: hidden; cursor: pointer; border: 0; padding: 0; scroll-snap-align: start; background-size: cover;
   transition: transform .18s var(--ease), box-shadow .18s var(--ease); box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.cover.drawn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .cover > span { position: absolute; left: 10px; right: 10px; bottom: 10px; text-align: left; font: 800 15px/1.05 var(--display); letter-spacing: -0.02em; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
 .cover img.wmk { position: absolute; left: 12%; right: 12%; top: 42%; width: 76%; }
 .cover.on { transform: scale(1.08); box-shadow: 0 0 0 3px var(--text), 0 16px 40px rgba(0,0,0,.6); z-index: 1; }
@@ -1065,7 +1066,10 @@ section.block.band + section.block.band { margin-top: 0; }
     var h = hash(name), p = pal || PAL[h % PAL.length], x = 20 + (h % 60), y = 15 + ((h >>> 5) % 50), x2 = 30 + ((h >>> 9) % 60);
     return "radial-gradient(55% 45% at " + x + "% " + y + "%, " + p[0] + "cc, transparent 70%), radial-gradient(60% 50% at " + x2 + "% 85%, " + PAL[(h >>> 3) % PAL.length][0] + "99, transparent 70%), linear-gradient(160deg, " + p[1] + ", #0b0c10)";
   }
-  function cover(name, bg) { var b = document.createElement("div"); b.className = "cover"; b.style.background = bg || art(name); var s = document.createElement("span"); s.textContent = name; b.appendChild(s); return b; }
+  // A game's drawn cover (assets/covers/<slug>.jpg, `npm run covers`: the same art as the filmed app), its title already on it;
+  // the gradient stays underneath while it loads.
+  function slug(s) { return s.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+  function cover(name, bg) { var b = document.createElement("div"); b.className = "cover"; b.style.background = bg || ("url(assets/covers/" + slug(name) + ".jpg) center / cover no-repeat, " + art(name)); if (!bg) b.classList.add("drawn"); var s = document.createElement("span"); s.textContent = name; b.appendChild(s); return b; }
 
   // ---------- toast
   var toastT = 0; function say(m) { var t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 2600); }
