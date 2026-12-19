@@ -1,0 +1,1168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Jouer aux jeux de ton PC depuis la télé, un téléphone ou un autre PC : comment GameUnite, Apollo ou Sunshine et Moonlight travaillent ensemble, les deux étapes d'installation, le réveil du PC et le dépannage.">
+<link rel="canonical" href="https://gameunite.app/remote/">
+<meta name="theme-color" content="#0b0c10">
+<link rel="icon" href="../assets/logo/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/logo/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../assets/logo/icon-180.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GameUnite">
+<meta property="og:title" content="Jouer à distance · Aide GameUnite">
+<meta property="og:description" content="Jouer aux jeux de ton PC depuis la télé, un téléphone ou un autre PC : comment GameUnite, Apollo ou Sunshine et Moonlight travaillent ensemble, les deux étapes d'installation, le réveil du PC et le dépannage.">
+<meta property="og:url" content="https://gameunite.app/remote/">
+<meta property="og:image" content="https://gameunite.app/og.png">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<style>img { max-width: 100%; }</style>
+<title>Jouer à distance · Aide GameUnite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,700;0,800;1,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: the app's dark "salon". The page opens as the launcher itself, then each section is a playable proof. */
+:root {
+  --ink: #0b0c10; --surface: #15171d; --raise: #1d2029; --glass: #2a2c36;
+  --text: #f4f5f7; --muted: #a3a7b3; --line: rgba(244,245,247,.1);
+  --violet-deep: #1c1730; --violet: #57289a; --accent: #8b5cf6;
+  --teal: #4fc3c9; --sky: #5aa9e6; --magenta: #c04fbf; --amber: #d9b23a; --green: #45b26b; --fav: #ff5a6e;
+  --display: "Inter Tight", Inter, system-ui, sans-serif; --body: Inter, system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --ease: cubic-bezier(.2,.8,.2,1); --nav: 60px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + env(safe-area-inset-top, 0px)); }
+body { background: var(--ink); color: var(--text); font: 16px/1.6 var(--body); margin: 0; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(32px, 4.6vw, 56px); }
+p { margin: 0; max-width: 64ch; text-wrap: pretty; }
+a { color: inherit; }
+.muted { color: var(--muted); }
+code { font-family: var(--mono); font-size: .88em; color: var(--teal); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.kicker { font: 600 12.5px/1 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--teal); }
+.beta { font: 600 10px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); border: 1px solid rgba(79,195,201,.45); padding: 3px 6px; border-radius: 999px; margin-left: 6px; vertical-align: 2px; white-space: nowrap; }
+.btn { border: 1px solid var(--line); background: var(--raise); padding: 10px 18px; border-radius: 999px; cursor: pointer; font-size: 15px; font-weight: 600; display: inline-flex; gap: 10px; align-items: center; text-decoration: none; color: var(--text); }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--text); color: var(--ink); border-color: var(--text); }
+.btn.sm { padding: 7px 13px; font-size: 13.5px; }
+.seg { display: inline-flex; flex-wrap: wrap; background: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 2px; }
+.seg button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; cursor: pointer; color: var(--muted); font-size: 14px; }
+.seg button[aria-pressed="true"] { background: var(--text); color: var(--ink); font-weight: 600; }
+.hint { font-size: 13px; color: var(--muted); }
+section.block { padding-block: clamp(72px, 10vw, 128px) 0; }
+.head { display: grid; gap: 14px; margin-bottom: clamp(28px, 3.4vw, 40px); }
+.head h2 + p { margin-top: 4px; }
+.head p { color: var(--muted); font-size: clamp(16px, 1.6vw, 18.5px); }
+
+/* Glyphs */
+.g { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 .35em; border-radius: 999px; font: 700 .78em/1 var(--body); vertical-align: -.25em; color: #fff; background: #3a3d48; }
+.g.kbd { border-radius: .35em; background: var(--glass); box-shadow: inset 0 -2px 0 rgba(0,0,0,.35); font-weight: 600; padding: 0 .5em; }
+.g.xa { background: #3f9c4b; } .g.xb { background: #c9403a; } .g.pc { background: #2f6fd6; font-size: .9em; } .g.po { background: #d23c4f; font-size: .9em; } .g.sw { background: #2b2d34; border: 1.5px solid #cfd2da; }
+.btn.primary .g.kbd { background: #d9dbe2; color: var(--ink); }
+
+/* Nav */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: rgba(11,12,16,.92); }
+nav.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(11,12,16,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+nav.top .wrap { height: var(--nav); display: flex; align-items: center; gap: 22px; }
+nav.top img { height: 24px; width: auto; display: block; }
+nav.top .links { display: flex; gap: 20px; font-size: 14px; margin-left: 8px; }
+nav.top .links a { text-decoration: none; color: var(--muted); } nav.top .links a:hover { color: var(--text); }
+nav.top .tools { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+.pill { border: 1px solid var(--line); background: var(--surface); padding: 6px 11px; border-radius: 999px; cursor: pointer; font-size: 13px; display: inline-flex; gap: 8px; align-items: center; color: var(--text); }
+.pill.icon { width: 36px; height: 36px; padding: 0; justify-content: center; color: var(--muted); }
+.pill.icon:hover { color: var(--text); border-color: var(--accent); }
+nav.top .links a[aria-current="true"] { color: var(--text); }
+nav.top .menu { display: none; }
+nav.top .menu svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+nav.top .menu .x { display: none; } nav.top.open .menu .x { display: block; } nav.top.open .menu .bars { display: none; }
+@media (max-width: 820px) {
+  nav.top .menu { display: inline-flex; }
+  nav.top .links { display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0; flex-direction: column; gap: 0; padding: 6px max(12px, env(safe-area-inset-left, 0px)) 14px; background: var(--ink); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px rgba(0,0,0,.5); }
+  nav.top.open .links { display: flex; }
+  nav.top .links a { font-size: 17px; font-weight: 600; padding: 13px 8px; border-radius: 10px; color: var(--text); }
+  nav.top .links a + a { border-top: 1px solid var(--line); }
+  nav.top .links a[aria-current="true"] { color: var(--teal); }
+}
+/* the language pill shrinks to its code on phones; the native picker still opens on tap */
+.langpick { position: relative; }
+.langpick .lcode { display: none; font-weight: 700; letter-spacing: .04em; }
+@media (max-width: 560px) {
+  .langpick .lcode { display: inline; }
+  .langpick select { position: absolute; inset: 0; width: 100%; max-width: none !important; opacity: 0; cursor: pointer; }
+}
+
+/* ---------- Hero = the launcher ---------- */
+.hero { position: relative; overflow: hidden; min-height: clamp(600px, calc(100vh - var(--nav)), 900px); display: grid; grid-template-columns: minmax(0, 1fr); align-content: end; outline: none; }
+.hero .layer { position: absolute; inset: 0; transition: opacity .45s var(--ease); }
+.hero .scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,12,16,.75) 0%, rgba(11,12,16,.35) 50%, rgba(11,12,16,.2) 100%), linear-gradient(180deg, rgba(11,12,16,0) 50%, var(--ink) 100%); }
+.hero .htop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+/* phones and tablets: the text, then the row that drives it, then the screens */
+@media (max-width: 900px) { .hero .htop { display: contents; } .hero .info { order: 1; align-content: start; } .hero .rowwrap { order: 2; } .hero .devices { order: 3; } }
+.devices { margin: 0; position: relative; padding: 0 0 clamp(40px, 5vw, 62px) clamp(26px, 4vw, 52px); }
+.dtv { position: relative; border-radius: 14px; background: #050608; padding: clamp(6px, .7vw, 10px); box-shadow: 0 0 0 1px rgba(244,245,247,.09), 0 50px 140px -30px color-mix(in srgb, var(--spill, #8b5cf6) 70%, transparent), 0 30px 60px -24px rgba(0,0,0,.8); transition: box-shadow .45s var(--ease); }
+.dtv::after { content: ""; position: absolute; left: 50%; top: 100%; width: 20%; height: 14px; transform: translateX(-50%); background: linear-gradient(#1d2029, #0b0c10); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.dtv .dscr { position: relative; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; background: #0b0c10; }
+.dtv .dscr > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s var(--ease); }
+.dphone { position: absolute; left: 0; bottom: 0; width: 40%; border-radius: 20px; background: #050608; padding: 6px 12px; box-shadow: 0 0 0 1px rgba(244,245,247,.12), 0 24px 50px rgba(0,0,0,.65); }
+.dphone .dscr { aspect-ratio: 19.5 / 9; border-radius: 12px; overflow: hidden; }
+.dphone .dscr img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.devices figcaption { position: absolute; right: 0; bottom: 0; display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); }
+.devices figcaption span { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.devices figcaption svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.devices figcaption .beta { margin-left: 2px; }
+@media (max-width: 560px) { .devices { padding-left: 18px; padding-bottom: 66px; } .dphone { width: 46%; } .devices figcaption { left: 50%; right: auto; flex-direction: column; gap: 6px; transform: none; } }
+.hero .what { font: 700 clamp(18px, 1.75vw, 22px)/1.35 var(--display); letter-spacing: -0.01em; color: var(--text); max-width: 560px; }
+.hero .content { position: relative; padding-block: clamp(32px, 5vh, 64px) clamp(28px, 4vh, 44px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vh, 44px); min-width: 0; }
+.hero .info { display: grid; gap: 16px; align-content: center; min-width: 0; }
+.hero .info .desc { max-width: 620px; }
+.hero .foot { text-wrap: balance; max-width: 560px; }
+.hero h1 span { display: block; }
+.hero .eyebrow { display: inline-flex; gap: 10px; align-items: center; }
+.hero .eyebrow .chip { font: 600 12.5px/1 var(--body); padding: 7px 11px; border-radius: 999px; background: rgba(42,44,54,.7); border: 1px solid var(--line); }
+.hero .eyebrow .chip i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); margin-right: 7px; vertical-align: 1px; }
+.hero h1, .hero .t2 { font: 900 italic clamp(40px, 4.5vw, 66px)/0.92 var(--display); letter-spacing: -0.04em; }
+.hero h1 span { color: var(--accent); }
+.hero .t2 { font-size: clamp(34px, 4vw, 56px); }
+.hero .desc { font-size: clamp(16.5px, 1.7vw, 19px); color: #d6d8de; }
+.hero .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.hero .pills span { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: rgba(42,44,54,.7); border: 1px solid var(--line); }
+.hero .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero .foot { font-size: 13px; color: var(--muted); }
+.swap { animation: swap .35s var(--ease); }
+@keyframes swap { from { opacity: 0; transform: translateY(10px); } }
+.rowhead { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; margin-bottom: 2px; padding-top: 6px; }
+.rowhead b { font-size: 15px; }
+.rowhead .bar { display: flex; gap: 18px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+@media (hover: none), (max-width: 700px) { .rowhead .bar { display: none; } }
+.row { display: flex; gap: clamp(10px, 1.4vw, 18px); overflow-x: auto; padding: 16px calc(50vw - 50% + 8px) 18px 8px; margin: -4px calc(50% - 50vw) 0 -8px; scroll-padding-left: 8px; scroll-snap-type: x proximity; scrollbar-width: none; }
+.row::-webkit-scrollbar { display: none; }
+.cover { flex: none; width: clamp(118px, 12.5vw, 172px); aspect-ratio: 3 / 4; border-radius: 12px; position: relative; overflow: hidden; cursor: pointer; border: 0; padding: 0; scroll-snap-align: start; background-size: cover;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease); box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.cover.drawn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.cover > span { position: absolute; left: 10px; right: 10px; bottom: 10px; text-align: left; font: 800 15px/1.05 var(--display); letter-spacing: -0.02em; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.cover img.wmk { position: absolute; left: 12%; right: 12%; top: 42%; width: 76%; }
+.cover.on { transform: scale(1.08); box-shadow: 0 0 0 3px var(--text), 0 16px 40px rgba(0,0,0,.6); z-index: 1; }
+.row .cover::after { content: ""; position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--text); opacity: .9; }
+.row.auto .cover.on::after { animation: tick var(--tick, 6500ms) linear forwards; }
+@keyframes tick { to { width: 100%; } }
+.gpage { position: absolute; inset: 0; z-index: 5; background: rgba(11,12,16,.62); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); display: grid; place-items: center; padding: 24px max(20px, env(safe-area-inset-left, 0px)); }
+.gpage[hidden] { display: none !important; }
+.gpage .in { width: min(1000px, 100%); display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
+.gpage .cover { width: 100%; cursor: default; transform: none; }
+.gpage .cover > span { font-size: 26px; left: 18px; bottom: 18px; }
+.gpage h3 { font: 900 italic clamp(36px, 5vw, 64px)/0.95 var(--display); letter-spacing: -0.035em; }
+.gpage .col { display: grid; gap: 16px; min-width: 0; }
+.gpage .col p { font-size: 17px; color: #d6d8de; }
+.gpage .stats { display: flex; gap: clamp(18px, 4vw, 40px); flex-wrap: wrap; }
+.gpage .stats b { display: block; font: 800 clamp(28px, 3.4vw, 40px)/1 var(--display); }
+.gpage .stats small { color: var(--muted); font-size: 13px; }
+@media (max-width: 640px) { .gpage .in { grid-template-columns: 1fr; } .gpage .cover { width: 46%; } }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--text); color: var(--ink); font-size: 14px; padding: 10px 18px; border-radius: 999px; font-weight: 600; z-index: 40; box-shadow: 0 10px 30px rgba(0,0,0,.5); max-width: calc(100% - 40px); text-align: center; }
+
+/* ---------- Story: from mess to couch ---------- */
+.story { position: relative; height: 300vh; margin-top: clamp(72px, 10vw, 128px); }
+.story .pin { position: sticky; top: calc(var(--nav) + env(safe-area-inset-top, 0px)); height: calc(100vh - var(--nav) - env(safe-area-inset-top, 0px)); min-height: 520px; display: grid; grid-template-rows: auto 1fr auto; gap: 18px; padding-block: 24px; }
+.story .scene { position: relative; container-type: size; border-radius: 18px; overflow: hidden; background: radial-gradient(70% 70% at 50% 50%, #191b24, var(--ink)); border: 1px solid var(--line); }
+.story .cap { font: 700 clamp(18px, 2.4vw, 26px)/1.3 var(--display); letter-spacing: -0.015em; min-height: 2.6em; max-width: 52ch; }
+.story .prog { height: 3px; background: var(--glass); border-radius: 2px; overflow: hidden; } .story .prog i { display: block; height: 100%; width: 0; background: var(--accent); }
+.win { position: absolute; left: 0; top: 0; width: clamp(140px, 27%, 270px); background: #e9eaee; color: #1b1d24; border-radius: 8px; box-shadow: 0 14px 40px rgba(0,0,0,.55); font-size: 12px; overflow: hidden; will-change: transform, opacity; }
+.win .tb { background: #c9ccd4; padding: 5px 8px; display: flex; gap: 5px; align-items: center; font-weight: 600; font-size: 11px; white-space: nowrap; overflow: hidden; }
+.win .tb i { width: 8px; height: 8px; border-radius: 50%; background: #9aa0ab; flex: none; }
+.win .tb span { overflow: hidden; text-overflow: ellipsis; }
+.win .bd2 { padding: 8px 10px; display: grid; gap: 3px; }
+.win .bd2.mono { font-family: var(--mono); font-size: 11px; }
+.win .warn { color: #b2361f; font-weight: 600; }
+.postit { position: absolute; left: 0; top: 0; width: 128px; padding: 10px; background: #f3d35b; color: #3a2f05; font: 600 13px/1.3 var(--body); box-shadow: 0 10px 24px rgba(0,0,0,.4); will-change: transform, opacity; }
+.mini { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(88cqw, 80cqh * 16 / 9); aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: var(--ink); box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 0 1px var(--line); will-change: transform, opacity; }
+.mini video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mini .say { position: absolute; left: 4%; bottom: 6%; font: 900 italic clamp(26px, 4vw, 52px)/1 var(--display); letter-spacing: -0.03em; text-shadow: 0 4px 30px rgba(0,0,0,.7); }
+
+/* ---------- Library composer ---------- */
+.lib { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 800px) { .lib { grid-template-columns: 1fr; } }
+.chips { display: grid; gap: 18px; align-content: start; }
+.chips h3 { font: 600 12px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.chips .set { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip { border: 1px solid var(--line); background: var(--surface); color: var(--muted); padding: 7px 12px; border-radius: 999px; cursor: pointer; font-size: 14px; }
+.chip[aria-pressed="true"] { background: rgba(139,92,246,.18); border-color: var(--accent); color: var(--text); }
+.home { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; display: grid; gap: 16px; min-width: 0; position: relative; overflow: hidden; align-content: start; min-height: 420px; }
+.home::before { content: ""; position: absolute; inset: 0; background: radial-gradient(50% 60% at 85% 0%, rgba(79,195,201,.14), transparent 70%); pointer-events: none; }
+.home .r { display: grid; gap: 8px; position: relative; animation: swap .35s var(--ease); }
+.home .r h4 { margin: 0; font: 600 14px var(--body); display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.home .r h4 small { color: var(--muted); font-weight: 400; font-size: 13px; }
+.home .r .covers { display: flex; gap: 9px; overflow: hidden; }
+.home .r .cover { width: 92px; border-radius: 9px; cursor: default; }
+.home .r .cover > span { font-size: 11.5px; left: 7px; right: 7px; bottom: 7px; }
+.sum { position: relative; display: flex; flex-wrap: wrap; gap: 8px 24px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 14px; }
+.sum b { font: 800 24px/1 var(--display); margin-right: 6px; font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); font-size: 14px; padding: 40px 0; text-align: center; position: relative; }
+
+/* ---------- Video ---------- */
+.tvframe { border-radius: 16px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px var(--line), 0 0 0 10px #050608, 0 0 0 11px var(--line); margin: 11px; background: #000; }
+.tvframe video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+
+/* ---------- Settings diff ---------- */
+.how { display: grid; gap: 14px; }
+.how .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.diff { background: #0d0e13; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; min-width: 0; }
+.diff .fh { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 16px; background: var(--raise); font: 500 12.5px var(--mono); color: var(--muted); }
+.diff .fh b { color: var(--text); font-weight: 500; }
+.diff .lines { overflow-x: auto; padding: 12px 0; font: 13.5px/1.8 var(--mono); min-height: 260px; }
+.ln { display: grid; grid-template-columns: 22px auto 1fr; gap: 0 10px; padding: 0 16px; white-space: pre; }
+.ln .s { color: var(--muted); } .ln.sec { color: #c6b4ff; }
+.ln.add { background: rgba(69,178,107,.12); } .ln.add .s { color: var(--green); }
+.ln.kept { background: rgba(217,178,58,.12); } .ln.kept .s { color: var(--amber); }
+.ln .old { color: #8a8f9c; text-decoration: line-through; margin-right: 8px; }
+.ln .why { color: #7d8392; padding-left: 18px; } .ln.kept .why { color: var(--amber); }
+.ln.fresh { animation: flash .6s var(--ease); } @keyframes flash { from { background: rgba(69,178,107,.45); } }
+.reg { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--muted); } .reg b { color: var(--text); font-variant-numeric: tabular-nums; }
+
+/* ---------- Platforms ---------- */
+.plat { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+@media (max-width: 860px) { .plat { grid-template-columns: 1fr; } }
+.devstage { min-height: 420px; display: grid; place-items: center; background: radial-gradient(60% 70% at 50% 50%, #191b24, var(--ink)); border-radius: 18px; border: 1px solid var(--line); overflow: hidden; padding: 16px; }
+.dev { position: relative; border-radius: 16px; background: #050608; padding: 10px; box-shadow: 0 0 0 1px var(--line), 0 24px 60px rgba(0,0,0,.6); transition: width .5s var(--ease), height .5s var(--ease), border-radius .5s var(--ease), padding .5s var(--ease); }
+.dev.deck { border-radius: 40px; }
+.dev.deck::before, .dev.deck::after { content: ""; position: absolute; top: 50%; width: 30px; height: 30px; border-radius: 50%; background: #1b1d24; box-shadow: inset 0 0 0 1px var(--line); transform: translateY(-50%); }
+.dev.deck::before { left: 16px; } .dev.deck::after { right: 16px; }
+.dev.phone { border-radius: 28px; padding: 10px 8px; }
+.scr { width: 100%; height: 100%; border-radius: 8px; overflow: hidden; position: relative; background: var(--ink); container: scr / size; }
+.dev.phone .scr { border-radius: 20px; }
+.scr .glow { position: absolute; inset: 0; background: radial-gradient(60% 50% at 80% 20%, rgba(192,79,191,.45), transparent 70%), radial-gradient(50% 60% at 10% 70%, rgba(87,40,154,.55), transparent 70%); }
+.scr .in { position: absolute; inset: 0; padding: 6cqh 5cqw; display: grid; grid-template-rows: auto auto 1fr auto; gap: 3cqh; }
+.scr img { height: 6cqh; width: auto; }
+.scr h4 { margin: 0; font: 900 italic 11cqh/1 var(--display); letter-spacing: -0.03em; }
+.scr .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2cqw; align-self: end; }
+.scr .grid .cover { width: auto; cursor: default; border-radius: 6px; }
+.scr .grid .cover > span { font-size: 2.2cqw; left: 6%; bottom: 6%; }
+.scr .grid .cover:nth-child(n+6) { display: none; }
+.scr .sfoot { font-size: 3.6cqh; color: var(--muted); display: flex; gap: 4cqw; justify-content: flex-end; align-items: center; }
+.scr .tabs { display: none; }
+@container scr (aspect-ratio < 1) {
+  .scr .in { padding: 5cqh 6cqw; gap: 2.4cqh; }
+  .scr img { height: 3.4cqh; } .scr h4 { font-size: 11cqw; }
+  .scr .grid { grid-template-columns: repeat(2, 1fr); gap: 4cqw; align-self: start; }
+  .scr .grid .cover:nth-child(n+5) { display: none; } .scr .grid .cover > span { font-size: 4.4cqw; }
+  .scr .sfoot { display: none; }
+  .scr .tabs { display: flex; justify-content: space-around; font-size: 3.4cqw; color: var(--muted); border-top: 1px solid var(--line); padding-top: 2cqh; }
+  .scr .tabs b { color: var(--text); }
+}
+.pcards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 860px) { .pcards { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 5px 5px 10px; margin: -5px -5px 0; scroll-padding-left: 5px; } .pcard { flex: none; width: min(78%, 300px); scroll-snap-align: start; } .devstage { min-height: 250px; } }
+.pcard { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 16px; cursor: pointer; display: grid; gap: 6px; align-content: start; color: var(--text); }
+.pcard[aria-pressed="true"] { border-color: var(--accent); background: linear-gradient(160deg, rgba(87,40,154,.35), var(--surface) 70%); }
+.pcard h3 { font-size: 19px; letter-spacing: -0.015em; }
+.pcard p { font-size: 13.5px; color: var(--muted); }
+.pcard .file { font: 11.5px/1.45 var(--mono); color: var(--teal); }
+.pcard .cav { font-size: 12.5px; color: #c8b98a; }
+.pcard .soon { font-size: 12.5px; font-weight: 600; color: var(--text); }
+
+/* ---------- Features ---------- */
+.ffilter { width: fit-content; max-width: 100%; margin-bottom: 20px; }
+@media (max-width: 700px) { .ffilter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .ffilter::-webkit-scrollbar { display: none; } .ffilter button { white-space: nowrap; } }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; }
+.feat { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 16px 18px; display: grid; gap: 6px; align-content: start; animation: swap .3s var(--ease); }
+.feat h3 { font-size: 17px; letter-spacing: -0.015em; line-height: 1.2; }
+.feat p { font-size: 14px; color: var(--muted); }
+
+/* ---------- Trust ---------- */
+.tgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; }
+.tstat { padding: 22px; border-radius: 16px; background: linear-gradient(160deg, var(--violet-deep), var(--surface)); border: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.tstat b { font: 900 italic clamp(32px, 3.4vw, 48px)/0.95 var(--display); letter-spacing: -0.03em; overflow-wrap: anywhere; }
+.tstat p { font-size: 14.5px; color: #d6d8de; }
+
+/* ---------- FAQ ---------- */
+.faq { display: grid; border-top: 1px solid var(--line); }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 18px 0; font: 700 18px/1.3 var(--display); letter-spacing: -0.01em; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-size: 22px; line-height: 1; transition: transform .2s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding-bottom: 18px; color: var(--muted); }
+
+/* ---------- Notify + footer ---------- */
+.notify { margin-top: clamp(72px, 10vw, 128px); padding: clamp(28px, 5vw, 56px); border-radius: 22px; background: linear-gradient(135deg, var(--violet-deep), var(--violet)); display: grid; gap: 16px; justify-items: start; position: relative; overflow: hidden; }
+.notify::after { content: ""; position: absolute; right: -10%; top: -40%; width: 60%; height: 180%; background: radial-gradient(closest-side, rgba(79,195,201,.35), transparent); pointer-events: none; }
+.notify h2 { font-style: italic; font-weight: 900; }
+footer { padding-block: 56px calc(40px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; font-size: 13px; color: var(--muted); }
+footer img { height: 22px; width: auto; }
+footer .links { display: flex; gap: 16px; flex-wrap: wrap; }
+.proto { margin-top: 18px; font-size: 12.5px; color: #7d8392; border-top: 1px dashed var(--line); padding-top: 14px; }
+
+/* ================= Direction: the app's salon + the logo's four buttons ================= */
+/* Colour comes from the four controller buttons of the logo (teal top, magenta right, green bottom, amber left):
+   one button per section, lit in its kicker, and a full-width band in its colour for four of them.
+   Everything that is a screen or a panel looks like the app: dark surface, 14px radius, soft shadow, white focus ring.
+   From the salon: the focused game's colour spills under the hero, frosted glass, covers that tilt. */
+.dots { display: inline-grid; grid-template: repeat(3, .5em) / repeat(3, .5em); gap: .08em; vertical-align: middle; margin-right: .7em; font-size: 15px; }
+.dots b { border-radius: 50%; opacity: .25; }
+.dots b:nth-child(1) { grid-area: 1 / 2; background: var(--teal); }
+.dots b:nth-child(2) { grid-area: 2 / 3; background: var(--magenta); }
+.dots b:nth-child(3) { grid-area: 3 / 2; background: var(--green); }
+.dots b:nth-child(4) { grid-area: 2 / 1; background: var(--amber); }
+[data-dot="1"] .dots b:nth-child(1), [data-dot="2"] .dots b:nth-child(2), [data-dot="3"] .dots b:nth-child(3), [data-dot="4"] .dots b:nth-child(4), [data-dot="0"] .dots b, #problem .dots b { opacity: 1; }
+.band .dots b { opacity: 1; background: rgba(11,12,16,.2); }
+.band[data-dot="1"] .dots b:nth-child(1), .band[data-dot="2"] .dots b:nth-child(2), .band[data-dot="3"] .dots b:nth-child(3), .band[data-dot="4"] .dots b:nth-child(4) { background: #0b0c10; }
+.hero h1 .dots.big { display: inline-grid; font-size: .2em; margin: 0 0 0 .35em; vertical-align: .9em; gap: .1em; }
+.hero h1 .dots.big b { opacity: 1; animation: press 2.4s infinite; }
+.hero h1 .dots.big b:nth-child(2) { animation-delay: .6s; } .hero h1 .dots.big b:nth-child(3) { animation-delay: 1.2s; } .hero h1 .dots.big b:nth-child(4) { animation-delay: 1.8s; }
+@keyframes press { 0%, 20%, 100% { transform: none; filter: none; } 8% { transform: scale(.72); filter: brightness(1.5); } }
+h2 { font-weight: 900; font-style: italic; letter-spacing: -0.045em; line-height: .96; }
+.kicker { color: var(--text); font-size: 13px; display: inline-flex; align-items: center; }
+nav.top { border-bottom: 3px solid; border-image: linear-gradient(90deg, var(--teal) 0 25%, var(--magenta) 25% 50%, var(--green) 50% 75%, var(--amber) 75%) 1; }
+.btn { transition: transform .1s var(--ease), border-color .15s; }
+.btn:active { transform: scale(.96); }
+.story .prog i { background: linear-gradient(90deg, var(--teal) 0 25%, var(--magenta) 25% 50%, var(--green) 50% 75%, var(--amber) 75%); }
+
+/* Bands */
+section.block.band { position: relative; isolation: isolate; color: #0b0c10; margin-top: clamp(72px, 10vw, 128px); padding-block: clamp(64px, 8vw, 104px); }
+.band::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); background: var(--bandc); z-index: -1; }
+section.block.band + section.block.band { margin-top: 0; }
+.band .kicker { color: #0b0c10; }
+.band .head p, .band .reg, .band .chips h3, .band .chips > p.hint { color: rgba(11,12,16,.8) !important; }
+.band .reg b { color: #0b0c10; }
+.band > .head code { color: #0b0c10; background: rgba(255,255,255,.35); padding: 1px 5px; border-radius: 4px; }
+
+/* Panels look like the app's */
+.home, .diff, .devstage, .tstat, .pcard { border: 0; border-radius: 14px; }
+.band .home, .band .diff, .band .devstage, .band .tstat, .band .pcard { background: var(--surface); color: var(--text); box-shadow: 0 28px 60px -20px rgba(11,12,16,.55); }
+.band .devstage { background: radial-gradient(60% 70% at 50% 50%, #191b24, var(--ink)); }
+.band .tstat p { color: #d6d8de; }
+.band .seg { background: rgba(11,12,16,.88); border: 0; }
+.band .chip { background: rgba(11,12,16,.88); border: 0; color: var(--muted); }
+.band .chip[aria-pressed="true"] { background: var(--text); color: var(--ink); }
+.pcard[aria-pressed="true"] { background: var(--surface); box-shadow: 0 0 0 3px var(--text), 0 28px 60px -20px rgba(11,12,16,.55); }
+.band .pcard .cav { color: #e6cf86; }
+.feat, .home:not(.band .home) { background: rgba(42,44,54,.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.feat { border: 0; --pc: var(--accent); }
+.feat[data-pillar="unite"] { --pc: var(--teal); } .feat[data-pillar="zero_setup"] { --pc: var(--amber); } .feat[data-pillar="everywhere"] { --pc: var(--magenta); } .feat[data-pillar="trust"] { --pc: var(--green); }
+.feat h3::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--pc); margin-right: 9px; vertical-align: 2px; }
+
+/* Salon light */
+.hero { box-shadow: 0 60px 160px -40px color-mix(in srgb, var(--spill, #8b5cf6) 50%, transparent); transition: box-shadow .45s var(--ease); z-index: 1; }
+.story::before { content: ""; position: absolute; inset: -120px calc(50% - 50vw) auto; height: 520px; background: radial-gradient(50% 60% at 50% 0%, color-mix(in srgb, var(--spill, #8b5cf6) 20%, transparent), transparent 75%); pointer-events: none; }
+.row .cover:not(.on):hover { transform: perspective(700px) rotateY(-10deg) rotateX(4deg) scale(1.04); }
+.tvframe { box-shadow: 0 30px 120px -10px rgba(139,92,246,.4), 0 0 0 1px var(--line), 0 0 0 10px #050608, 0 0 0 11px var(--line); }
+
+/* ---------- Library: sources flow into one GameUnite ---------- */
+.sync { position: relative; display: grid; grid-template-columns: minmax(0, 300px) 60px minmax(0, 1fr); background: var(--surface); color: var(--text); border-radius: 16px; padding: 16px; box-shadow: 0 28px 60px -20px rgba(11,12,16,.55); }
+.srcs { display: grid; gap: 14px; align-content: start; position: relative; z-index: 1; }
+.grp { display: grid; gap: 6px; }
+.grp h3 { font: 600 11px/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 2px 2px 2px; }
+.src { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: rgba(244,245,247,.03); cursor: pointer; border: 0; text-align: left; color: var(--text); width: 100%; transition: background .2s; }
+.src:hover { background: rgba(244,245,247,.07); }
+.src.on { background: rgba(244,245,247,.08); }
+.src .ic { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; font: 800 11px/1 var(--display); color: var(--c); background: color-mix(in srgb, var(--c) 18%, transparent); }
+.src .nm { font-size: 14px; font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.src .nm.path { font: 500 12.5px var(--mono); }
+.src .st { font-size: 12px; line-height: 1.35; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 1px; }
+.src.busy .st { color: var(--c); }
+.src.on .st { color: #c9ccd4; }
+.sw { width: 34px; height: 20px; border-radius: 999px; background: var(--glass); position: relative; transition: background .2s; flex: none; }
+.sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #8a8f9c; transition: transform .2s var(--ease), background .2s; }
+.src.on .sw { background: var(--c); } .src.on .sw::after { transform: translateX(14px); background: #fff; }
+.flows { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.flows path { fill: none; stroke-width: 2; stroke-linecap: round; }
+.flows path.off { stroke: rgba(244,245,247,.07); }
+.flows path.on { stroke: var(--c); stroke-dasharray: 3 9; animation: flow .9s linear infinite; opacity: .9; }
+.flows path.burst { stroke-dasharray: none; stroke-width: 3; animation: burst 1.1s var(--ease) both; }
+@keyframes burst { from { opacity: 1; filter: drop-shadow(0 0 6px var(--c)); } to { opacity: .9; } }
+@keyframes flow { to { stroke-dashoffset: -12; } }
+.flows circle { fill: var(--text); }
+.app { container-type: inline-size; contain: size; grid-column: 3; position: relative; z-index: 1; border-radius: 12px; overflow: hidden; background: var(--ink); min-height: 600px; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); box-shadow: 0 0 0 1px rgba(244,245,247,.06); }
+.app::before { content: ""; position: absolute; inset: 0; background: var(--abg, radial-gradient(60% 60% at 80% 10%, rgba(79,195,201,.25), transparent 70%)); transition: background .45s; pointer-events: none; }
+.abar { position: relative; display: flex; align-items: center; justify-content: center; padding: 12px 14px 6px; }
+.atabs { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(42,44,54,.6); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.atabs::-webkit-scrollbar { display: none; }
+.atabs button { border: 0; background: transparent; color: #c9ccd4; font: 500 12.5px var(--body); padding: 6px 10px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.atabs button svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
+.atabs button[aria-pressed="true"] { background: var(--text); color: var(--ink); font-weight: 600; }
+.aclock { position: absolute; right: 14px; top: 16px; font-size: 12.5px; color: #c9ccd4; font-variant-numeric: tabular-nums; }
+@container (max-width: 720px) { .aclock { display: none; } }
+.aview { position: relative; padding: 10px 16px 10px; display: grid; gap: 14px; align-content: start; min-width: 0; min-height: 0; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--glass) transparent; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 28px), transparent); }
+.ahints { position: relative; display: flex; justify-content: flex-end; gap: 14px; align-items: center; padding: 8px 14px 10px; font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.ahints .g { font-size: 10px; }
+.ahints .pad { margin-right: auto; }
+.ahints .legend { display: inline-flex; gap: 6px; align-items: center; }
+.ahints .dlk { width: 16px; height: 16px; border-radius: 50%; background: rgba(244,245,247,.12); display: grid; place-items: center; }
+.ahints .dlk svg { width: 9px; height: 9px; stroke: #fff; fill: none; stroke-width: 2.5; }
+@container (max-width: 520px) { .ahints .pad, .ahints .legend { display: none; } }
+.ahero { display: grid; gap: 6px; padding: 6px 0 4px; min-height: 118px; align-content: end; }
+.ahero .t { font: 800 clamp(22px, 2.6vw, 30px)/1 var(--display); letter-spacing: -0.025em; }
+.ahero .meta { display: flex; flex-wrap: wrap; gap: 6px 0; align-items: center; font-size: 12px; color: #c9ccd4; }
+.ahero .meta > span + span::before { content: "·"; margin: 0 8px; color: var(--muted); }
+.ahero .meta .tag + span::before { content: none; } .ahero .meta .tag { margin-right: 10px; }
+.ahero .tag { font: 700 9.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; border: 1px solid rgba(244,245,247,.35); padding: 3px 5px; border-radius: 4px; }
+.ahero .sub { font-size: 12px; color: var(--muted); }
+.ahero .acts { display: flex; gap: 8px; margin-top: 4px; }
+.ahero .acts > span { font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--text); color: var(--ink); display: inline-flex; gap: 6px; align-items: center; }
+.ahero .acts > span.ghost { background: rgba(42,44,54,.8); color: var(--text); }
+.arow { display: grid; gap: 7px; min-width: 0; }
+.arow h4 { margin: 0; font: 600 13px var(--body); display: flex; gap: 8px; align-items: baseline; }
+.arow h4 small { color: var(--muted); font-weight: 400; font-size: 12px; }
+.arow h4 .chipc.new { color: var(--amber); border-color: rgba(217,178,58,.5); }
+.arow h4 .chipc { font: 600 9.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); border: 1px solid rgba(79,195,201,.45); padding: 3px 6px; border-radius: 999px; }
+.acovs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 6px; margin: -4px -2px 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.acovs::-webkit-scrollbar { display: none; }
+.acov { flex: none; width: 78px; display: grid; gap: 4px; }
+.acov .cover { width: 100%; border-radius: 8px; cursor: pointer; }
+.acov .cover > span { font-size: 10.5px; left: 6px; right: 6px; bottom: 6px; }
+.acov .cover.on { transform: scale(1.06); box-shadow: 0 0 0 2px var(--text), 0 10px 24px rgba(0,0,0,.5); }
+.acov.owned .cover { filter: saturate(.55) brightness(.72); }
+.acov .dl { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 50%; background: rgba(11,12,16,.8); display: grid; place-items: center; z-index: 2; }
+.acov .dl svg { width: 10px; height: 10px; stroke: #fff; fill: none; stroke-width: 2.5; }
+.acov .wrapc { position: relative; }
+.acov small { font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acov.new .cover { animation: arrive .5s var(--ease) both; }
+@keyframes arrive { from { opacity: 0; transform: translateX(-18px) scale(.9); } }
+.asys h5 { margin: 4px 0 6px; font: 600 12.5px var(--body); color: #c9ccd4; }
+.asys .tiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile { width: 118px; aspect-ratio: 1; border-radius: 10px; position: relative; overflow: hidden; display: grid; align-content: end; padding: 8px; font: 700 12px/1.15 var(--body); text-shadow: 0 1px 5px rgba(0,0,0,.6); }
+.tile small { display: block; font-weight: 500; font-size: 10.5px; color: #e2e4ea; }
+.asearch { display: grid; gap: 10px; }
+.asearch input { width: 100%; max-width: 380px; font: 500 15px var(--body); color: var(--text); background: rgba(42,44,54,.7); border: 0; border-radius: 10px; padding: 11px 14px; outline: none; }
+.asearch input:focus-visible { box-shadow: 0 0 0 2px var(--accent); }
+.asearch .sugg { display: flex; flex-wrap: wrap; gap: 6px; }
+.asearch .sugg button { border: 0; background: rgba(42,44,54,.7); color: #c9ccd4; font: 500 12px var(--body); padding: 6px 10px; border-radius: 999px; cursor: pointer; }
+.asearch .sugg button:hover { color: var(--text); }
+.asearch .res { display: flex; flex-wrap: wrap; gap: 8px; align-items: start; }
+.asearch .res > p { flex: 0 0 100%; max-width: none; }
+.aempty { color: var(--muted); font-size: 13px; padding: 30px 0; }
+.atoast { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); background: var(--text); color: var(--ink); font: 600 12.5px var(--body); padding: 8px 14px; border-radius: 999px; white-space: nowrap; box-shadow: 0 10px 30px rgba(0,0,0,.5); z-index: 3; }
+.syncfoot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-top: 18px; }
+.ssum { font-size: 15px; color: rgba(11,12,16,.85); max-width: none; }
+.ssum b { font: 800 22px/1 var(--display); color: #0b0c10; margin-right: 4px; font-variant-numeric: tabular-nums; }
+.sbtns { display: flex; gap: 8px; }
+.sbtns .btn:disabled { opacity: .45; cursor: default; }
+.syncnote { margin-top: 10px; font-size: 13px; color: rgba(11,12,16,.7); }
+@media (max-width: 900px) {
+  .sync { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 12px; }
+  .flows { display: none; }
+  .srcs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 0 12px 2px; }
+  .srcs::-webkit-scrollbar { display: none; }
+  .grp { display: contents; } .grp h3 { display: none; }
+  .src { width: 218px; flex: none; }
+  .app { grid-column: 1; height: 560px; min-height: 0; }
+  .atabs button { padding: 6px 8px; } .atabs button svg { display: none; }
+  .aclock { display: none; }
+}
+
+
+/* Story: before (a pain) / after (it just works) */
+.story { height: 360vh; }
+.story .pin { grid-template-rows: auto minmax(0, 1fr) auto; gap: 16px; padding-block: 20px; }
+.sthead { display: grid; gap: 12px; }
+.ba { display: flex; gap: 8px; }
+.bal { font: 700 12px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; padding: 7px 11px; border-radius: 999px; transition: background .3s, color .3s, opacity .3s; }
+.bal.b { background: rgba(255,90,110,.16); color: #ff8a98; }
+.bal.a { background: rgba(244,245,247,.06); color: var(--muted); opacity: .55; }
+.story.after .bal.b { background: rgba(244,245,247,.06); color: var(--muted); opacity: .55; text-decoration: line-through; }
+.story.after .bal.a { background: var(--teal); color: #0b0c10; opacity: 1; }
+.sttitles { display: grid; }
+.sttitles h2 { grid-area: 1 / 1; transition: opacity .35s var(--ease), transform .35s var(--ease); font-size: clamp(30px, 4.6vw, 60px); }
+.st-a { opacity: 0; transform: translateY(12px); }
+.story.after .st-b { opacity: 0; transform: translateY(-12px); }
+.story.after .st-a { opacity: 1; transform: none; }
+.story .scene { --doom: 0; }
+.story .scene .doom { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(80% 80% at 50% 50%, transparent 35%, rgba(255,60,80,.32)); opacity: var(--doom); }
+.sclock { position: absolute; right: 16px; top: 12px; z-index: 3; font: 800 clamp(20px, 2.6vw, 32px)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; color: var(--text); text-shadow: 0 2px 12px rgba(0,0,0,.6); transition: color .3s, opacity .3s; }
+.sclock.late { color: #ff8a98; }
+.story.after .sclock { opacity: 0; }
+.win.err { box-shadow: 0 0 0 2px #e0445a, 0 14px 40px rgba(0,0,0,.55); }
+.win.err .tb { background: #f1c4ca; }
+.flash { position: absolute; inset: 0; z-index: 4; pointer-events: none; display: grid; place-items: center; opacity: 0; background: radial-gradient(40% 50% at 50% 50%, rgba(244,245,247,.5), rgba(79,195,201,.2) 45%, transparent 70%); }
+.flash .dots { display: inline-grid; font-size: clamp(40px, 7vw, 90px); margin: 0; }
+.flash .dots b { opacity: 1; }
+.mini { z-index: 2; }
+.stfoot { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 24px; align-items: end; }
+.stfoot .prog { grid-column: 1 / -1; }
+.story .cap { min-height: 2.6em; }
+.story.after .cap { color: var(--teal); }
+.meters { display: grid; grid-template-columns: repeat(4, minmax(72px, auto)); gap: 4px 18px; }
+.meters .m { display: grid; gap: 2px; align-content: start; }
+.meters .m b { font: 800 clamp(22px, 2.4vw, 30px)/1 var(--display); font-variant-numeric: tabular-nums; transition: color .3s; }
+.meters .m b.bad { color: #ff8a98; }
+.meters .m b.ok { color: var(--teal); }
+.meters .m span { font-size: 11.5px; color: var(--muted); line-height: 1.25; max-width: 12ch; }
+/* short screens (a phone held sideways): the scene keeps the whole screen, the counters step aside */
+@media (max-height: 600px) {
+  .story .pin { min-height: 0; gap: 8px; padding-block: 10px; }
+  .story .sthead { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+  .sttitles h2 { font-size: clamp(20px, 3.4vw, 30px); }
+  .story .cap { font-size: 16px; min-height: 0; }
+  .meters { display: none; }
+}
+@media (max-width: 760px) {
+  .stfoot { grid-template-columns: minmax(0, 1fr); }
+  .meters { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 10px; }
+  .meters .m span { font-size: 10.5px; }
+  .story .pin { min-height: 600px; }
+}
+
+
+/* ---------- Before each game, in player's words ---------- */
+.launch { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 20px; background: var(--surface); color: var(--text); border-radius: 16px; padding: 18px; box-shadow: 0 28px 60px -20px rgba(11,12,16,.55); }
+@media (max-width: 860px) { .launch { grid-template-columns: minmax(0, 1fr); } }
+.lgame { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-content: start; }
+@media (min-width: 861px) { .lgame { grid-template-columns: minmax(0, 1fr); } .lcover { width: 150px; } }
+.lcover { aspect-ratio: 3 / 4; border-radius: 10px; position: relative; overflow: hidden; background: radial-gradient(50% 40% at 70% 25%, #f4f0d0aa, transparent 70%), radial-gradient(60% 50% at 30% 85%, #4fc3c999, transparent 70%), linear-gradient(160deg, #1c1730, #0b1838); box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.lcover span { position: absolute; left: 9px; right: 9px; bottom: 9px; font: 800 14px/1.05 var(--display); text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+.linfo { display: grid; gap: 10px; align-content: start; }
+.ltag { justify-self: start; font: 700 9.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; border: 1px solid rgba(244,245,247,.35); padding: 3px 5px; border-radius: 4px; }
+.linfo h3 { font: 800 26px/1 var(--display); letter-spacing: -0.025em; }
+.lopt { display: grid; gap: 6px; }
+.lab { font: 600 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.linfo .btn.primary { justify-self: start; margin-top: 4px; }
+.lrun { display: grid; gap: 12px; min-width: 0; }
+.frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(244,245,247,.08); }
+.frame canvas { display: block; width: 100%; height: 100%; }
+.frame input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.handle { position: absolute; top: 0; bottom: 0; width: 0; pointer-events: none; }
+.handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--text); box-shadow: 0 0 12px rgba(0,0,0,.6); }
+.handle::after { content: "‹ ›"; position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--text); color: var(--ink); display: grid; place-items: center; font: 800 14px/1 var(--body); box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+.clbl { position: absolute; top: 10px; font: 700 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; background: rgba(11,12,16,.75); pointer-events: none; transition: opacity .3s; }
+.clbl.l { left: 10px; color: #ff8a98; } .clbl.r { right: 10px; color: var(--teal); opacity: 0; }
+.frame.done .clbl.r { opacity: 1; }
+.lover { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(11,12,16,.55); transition: opacity .4s var(--ease); padding: 16px; }
+.lover.gone { opacity: 0; pointer-events: none; }
+.lbox { width: min(420px, 100%); display: grid; gap: 8px; background: rgba(21,23,29,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 14px; padding: 16px 18px; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.lbox h4 { margin: 0 0 4px; font: 800 18px/1.1 var(--display); letter-spacing: -0.015em; }
+.lbox .hint { margin: 0; }
+.lstep { display: grid; grid-template-columns: 22px minmax(0, 1fr) 18px; gap: 10px; align-items: center; font-size: 13.5px; color: var(--muted); transition: color .2s; }
+.lstep svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lstep .st { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--glass); }
+.lstep b { font-weight: 600; } .lstep em { font-style: normal; }
+.lstep.run { color: var(--text); } .lstep.run .st { border-color: var(--teal); border-right-color: transparent; animation: spin .7s linear infinite; }
+.lstep.ok { color: var(--text); } .lstep.ok .st { border-color: var(--teal); background: var(--teal); box-shadow: inset 0 0 0 3px var(--surface); }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ach { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 10px; align-items: center; background: rgba(21,23,29,.92); border-radius: 12px; padding: 9px 12px; font-size: 12px; color: var(--muted); box-shadow: 0 10px 30px rgba(0,0,0,.5); animation: swap .4s var(--ease); max-width: calc(100% - 24px); }
+.ach svg { width: 24px; height: 24px; flex: none; fill: none; stroke: var(--amber); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ach b { display: block; color: var(--text); font-size: 13px; }
+.lsum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 700px) { .lsum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lcard { display: grid; gap: 4px; align-content: start; padding: 10px 12px; border-radius: 10px; background: rgba(244,245,247,.04); color: var(--muted); font-size: 12.5px; line-height: 1.35; transition: background .3s, color .3s; }
+.lcard b { display: flex; gap: 7px; align-items: center; color: var(--muted); font-size: 13px; }
+.lcard svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.lcard.ok { background: rgba(79,195,201,.1); color: #c9ccd4; } .lcard.ok b { color: var(--teal); }
+.lopt .seg { flex-wrap: nowrap; max-width: 100%; }
+.lopt .seg button { white-space: nowrap; }
+@media (max-width: 860px) {
+  .lgame { grid-template-columns: 76px minmax(0, 1fr); gap: 6px 14px; }
+  .linfo { display: contents; }
+  .lcover { grid-row: 1 / span 3; align-self: start; }
+  .ltag, .linfo h3, .linfo .hint { grid-column: 2; }
+  .lopt, .linfo .btn.primary { grid-column: 1 / -1; }
+  .lopt { margin-top: 6px; }
+  .lopt .seg button { padding: 6px 10px; font-size: 13px; }
+  .lcover span { font-size: 11px; left: 6px; right: 6px; bottom: 6px; }
+}
+.frame { container-type: inline-size; }
+@container (max-width: 520px) {
+  .ach { right: 8px; bottom: 8px; gap: 7px; padding: 6px 9px; font-size: 10.5px; border-radius: 9px; }
+  .ach b { font-size: 11.5px; } .ach svg { width: 18px; height: 18px; }
+  .clbl { top: 7px; font-size: 9.5px; padding: 5px 7px; } .clbl.l { left: 7px; } .clbl.r { right: 7px; }
+  .lstep em { display: none; }
+  .lbox { padding: 10px 12px; gap: 5px; } .lbox h4 { font-size: 14px; } .lstep { font-size: 11px; gap: 7px; grid-template-columns: 18px minmax(0, 1fr) 14px; } .lstep svg { width: 16px; height: 16px; } .lstep .st { width: 12px; height: 12px; }
+}
+.lfoot { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin-top: 18px; }
+.lfoot p { color: rgba(11,12,16,.85); font-size: 15px; max-width: 70ch; }
+.lfoot p b { color: #0b0c10; }
+.nerd { margin-top: 22px; }
+.nerd summary { cursor: pointer; font-weight: 600; color: #0b0c10; list-style: none; display: inline-flex; gap: 8px; align-items: center; }
+.nerd summary::-webkit-details-marker { display: none; }
+.nerd summary::before { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #0b0c10; color: var(--amber); font-weight: 800; }
+.nerd[open] summary::before { content: "–"; }
+.nerd .how { margin-top: 14px; }
+
+
+/* ---------- Zero setup, kept simple ---------- */
+.zs { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: center; background: var(--surface); color: var(--text); border-radius: 16px; padding: clamp(14px, 2vw, 22px); box-shadow: 0 28px 60px -20px rgba(11,12,16,.55); }
+@media (max-width: 860px) { .zs { grid-template-columns: minmax(0, 1fr); } }
+.zpic { margin: 0; display: grid; gap: 10px; min-width: 0; }
+.zpic figcaption { font-size: 13px; color: var(--muted); }
+.zlist { display: grid; gap: 16px; align-content: center; }
+.zlist h3 { font: 800 clamp(20px, 2vw, 24px)/1.15 var(--display); letter-spacing: -0.02em; }
+.zlist ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.zlist li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; color: var(--muted); line-height: 1.35; }
+.zlist li svg { width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: rgba(217,178,58,.14); fill: none; stroke: var(--amber); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.zlist li b { display: block; color: var(--text); font-size: 15.5px; }
+.znone { font-weight: 600; color: var(--teal); }
+.zfoot { margin-top: 18px; font-size: 15px; color: rgba(11,12,16,.85); }
+.zfoot b { color: #0b0c10; }
+.frame { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(244,245,247,.08); }
+.frame canvas { display: block; width: 100%; height: 100%; }
+.frame input[type=range] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+.handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 0; pointer-events: none; }
+.handle::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: var(--text); box-shadow: 0 0 12px rgba(0,0,0,.6); }
+.handle::after { content: "‹ ›"; position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; background: var(--text); color: var(--ink); display: grid; place-items: center; font: 800 14px/1 var(--body); box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+.clbl { position: absolute; top: 10px; font: 700 11px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; background: rgba(11,12,16,.75); pointer-events: none; }
+.clbl.l { left: 10px; color: #ff8a98; } .clbl.r { right: 10px; color: var(--teal); opacity: 1; }
+
+
+/* ---------- Zero setup: everything possible is already on ---------- */
+.zs2 { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: clamp(18px, 3vw, 32px); background: var(--surface); color: var(--text); border-radius: 16px; padding: clamp(14px, 2vw, 22px); box-shadow: 0 28px 60px -20px rgba(11,12,16,.55); }
+@media (max-width: 860px) { .zs2 { grid-template-columns: minmax(0, 1fr); } }
+.zleft { display: grid; gap: 10px; align-content: start; }
+.zgames { display: grid; gap: 8px; }
+@media (max-width: 860px) { .zgames { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.zg { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; border: 0; border-radius: 12px; padding: 8px; background: rgba(244,245,247,.04); color: var(--text); cursor: pointer; }
+.zg:hover { background: rgba(244,245,247,.08); }
+.zg[aria-pressed="true"] { background: rgba(244,245,247,.1); box-shadow: 0 0 0 2px var(--text); }
+.zg .cv { width: 44px; aspect-ratio: 3 / 4; border-radius: 6px; }
+.zg b { display: block; font-size: 13.5px; } .zg small { color: var(--muted); font-size: 11.5px; }
+@media (max-width: 860px) { .zg { grid-template-columns: minmax(0, 1fr); text-align: center; justify-items: center; } .zg .cv { width: 52px; } .zg small { display: none; } .zg b { font-size: 12px; } }
+.zpanel { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.zhead { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.zhead b { font: 800 clamp(22px, 2.4vw, 28px)/1 var(--display); letter-spacing: -0.025em; }
+.zauto { margin-left: auto; font: 600 12px/1 var(--body); color: var(--teal); background: rgba(79,195,201,.12); padding: 7px 10px; border-radius: 999px; }
+.zrows { display: grid; gap: 6px; }
+.zr { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: rgba(244,245,247,.04); }
+.zr svg { width: 36px; height: 36px; padding: 8px; border-radius: 10px; background: rgba(217,178,58,.14); fill: none; stroke: var(--amber); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.zr b { display: block; font-size: 14.5px; }
+.zr span.d { display: block; font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.zr .sw { width: 40px; height: 22px; }
+.zr .sw::after { width: 16px; height: 16px; }
+.zr.on .sw { background: var(--teal); } .zr.on .sw::after { transform: translateX(18px); background: #fff; }
+.zr.na { opacity: .6; } .zr.na svg { background: rgba(244,245,247,.06); stroke: var(--muted); }
+.zr .st { font: 600 11px/1 var(--body); color: var(--muted); margin-right: 8px; white-space: nowrap; }
+.zr.on .st { color: var(--teal); }
+.zr .r { display: flex; align-items: center; }
+@media (max-width: 520px) { .zr .st { display: none; } }
+.znone { font-weight: 600; color: var(--teal); font-size: 14.5px; }
+
+
+/* ---------- Zero setup: the real game page, annotated ---------- */
+.zv { color: var(--text); }
+/* 3 */
+.zc { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 28px 60px -24px rgba(11,12,16,.55); container-type: inline-size; background: #000; }
+.zc img { display: block; width: 100%; height: auto; }
+.zcl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.zcl path { stroke: var(--amber); stroke-width: 2; fill: none; stroke-dasharray: 4 5; }
+.zcm { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--amber); color: #0b0c10; font: 800 12px/22px var(--body); text-align: center; box-shadow: 0 0 0 4px rgba(217,178,58,.3); }
+.zcb { position: absolute; transform: translateY(-50%); max-width: 32%; background: rgba(21,23,29,.92); border-radius: 10px; padding: 8px 11px; font: 600 13px/1.3 var(--body); color: var(--text); box-shadow: 0 10px 30px rgba(0,0,0,.5); display: flex; gap: 8px; align-items: baseline; }
+.zcb b { flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--amber); color: #0b0c10; font-size: 11px; line-height: 18px; text-align: center; }
+.zclist { display: none; margin: 12px 0 0; padding-left: 22px; color: #0b0c10; font-weight: 600; font-size: 14.5px; }
+.zclist li + li { margin-top: 6px; }
+@container (max-width: 700px) { .zcl, .zcb { display: none; } }
+@media (max-width: 760px) { .zclist { display: block; } }
+
+
+
+/* ---------- Platforms: one real device per card, the real app on each screen ---------- */
+.devstage { margin: 0; min-height: clamp(300px, 34vw, 440px); display: grid; grid-template-rows: 1fr auto; justify-items: center; align-items: center; gap: 18px; padding: 28px 20px 20px; }
+.dev { --sw: 520px; --sh: 292px; border-radius: 14px; padding: 10px; transition: border-radius .5s var(--ease), padding .5s var(--ease); }
+.dev .pscr { position: relative; width: var(--sw); height: var(--sh); border-radius: 6px; overflow: hidden; background: #0b0c10; transition: width .5s var(--ease), height .5s var(--ease), border-radius .5s var(--ease); }
+.dev .pscr img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; transition: opacity .4s var(--ease); }
+.dev .stand, .dev .base { display: none; position: absolute; }
+.dev.pc .stand { display: block; top: 100%; left: 50%; width: 18%; height: 30px; transform: translateX(-50%); background: linear-gradient(#1d2029, #0b0c10); clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); }
+.dev.pc .stand::after { content: ""; position: absolute; left: -30%; right: -30%; bottom: 0; height: 6px; border-radius: 4px; background: #1d2029; }
+.dev.mac { border-radius: 14px 14px 4px 4px; padding: 10px 10px 12px; }
+.dev.mac .base { display: block; top: 100%; left: -9%; right: -9%; height: 13px; border-radius: 0 0 16px 16px; background: linear-gradient(#3a3d48, #1d2029); box-shadow: 0 10px 24px rgba(0,0,0,.5); }
+.dev.mac .base::after { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 5px; transform: translateX(-50%); border-radius: 0 0 6px 6px; background: #15171d; }
+.dev.deck { border-radius: 46px; }
+.dev.deck .pscr { border-radius: 4px; }
+.dev.deck::before { left: 7%; } .dev.deck::after { right: 7%; }
+.dev.deck::before, .dev.deck::after { width: 13%; max-width: 40px; aspect-ratio: 1; height: auto; }
+.dev.phone { border-radius: 26px; padding: 8px 14px; }
+.dev.phone .pscr { border-radius: 14px; }
+.devcap { font-size: 13.5px; color: var(--muted); text-align: center; min-height: 1.4em; }
+.devcap .beta { margin-left: 6px; }
+
+
+/* Steam Deck body drawn in SVG behind the screen */
+.dev .deckbody { display: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 26px 40px rgba(0,0,0,.6)); }
+.dev .pscr { z-index: 1; }
+.dev.deck { background: transparent; box-shadow: none; border-radius: 0; }
+.dev.deck::before, .dev.deck::after { display: none; }
+.dev.deck .deckbody { display: block; }
+.dev.deck .pscr { border-radius: 3px; }
+
+
+/* ---------- Remote play ---------- */
+.kicker .beta { margin-left: 8px; }
+.rdemo { display: grid; grid-template-columns: minmax(0, .85fr) 90px minmax(0, 1.25fr); gap: 0 10px; align-items: center; background: var(--surface); border-radius: 16px; padding: clamp(16px, 2.4vw, 26px); }
+@media (max-width: 820px) { .rdemo { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+.rside { display: grid; gap: 10px; justify-items: center; min-width: 0; }
+.rlab { justify-self: start; font: 600 11px/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.rpc, .rtv { position: relative; width: 100%; background: #050608; border-radius: 12px; padding: 7px; box-shadow: 0 0 0 1px rgba(244,245,247,.08), 0 20px 50px rgba(0,0,0,.5); }
+.rpc { max-width: 300px; margin-bottom: 18px; }
+.rstand { position: absolute; top: 100%; left: 50%; width: 22%; height: 18px; transform: translateX(-50%); background: linear-gradient(#1d2029, #0b0c10); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+.rscr { position: relative; aspect-ratio: 16 / 9; border-radius: 5px; overflow: hidden; background: #0b0c10; container-type: inline-size; }
+.rscr canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.rpc canvas { opacity: 0; transition: opacity .4s; }
+.rpc.play canvas { opacity: 1; }
+.rpcui { position: absolute; inset: 0; display: grid; align-content: center; gap: 4cqw; padding: 8cqw; font-size: 5.2cqw; color: #c9ccd4; background: radial-gradient(60% 60% at 80% 10%, rgba(79,195,201,.25), transparent 70%); transition: opacity .4s; }
+.rpcui b { font: 800 9cqw/1 var(--display); color: var(--text); }
+.rpcui .ok { color: var(--teal); }
+.rpc.sleep .rpcui { opacity: 0; } .rpc.play .rpcui { opacity: 0; }
+.rstate { font-size: 12.5px; font-weight: 600; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
+.rstate::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--glass); }
+.rstate.on { color: var(--text); } .rstate.on::before { background: var(--green); box-shadow: 0 0 10px var(--green); }
+.rflow { position: relative; height: 100%; min-height: 60px; display: grid; place-items: center; }
+.rflow i { position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: repeating-linear-gradient(90deg, var(--glass) 0 6px, transparent 6px 12px); }
+.rdemo.stream .rflow i { background: repeating-linear-gradient(90deg, var(--teal) 0 6px, transparent 6px 12px); background-size: 24px 2px; animation: packets .5s linear infinite; }
+@keyframes packets { to { background-position: 24px 0; } }
+.rflow span { position: relative; margin-top: 30px; font-size: 11px; color: var(--muted); background: var(--surface); padding: 0 6px; white-space: nowrap; }
+@media (max-width: 820px) { .rflow { min-height: 50px; } .rflow i { left: 50%; right: auto; top: 0; bottom: 0; width: 2px; height: auto; background: repeating-linear-gradient(180deg, var(--glass) 0 6px, transparent 6px 12px); } .rdemo.stream .rflow i { background: repeating-linear-gradient(180deg, var(--teal) 0 6px, transparent 6px 12px); background-size: 2px 24px; animation: packetsv .5s linear infinite; } .rflow span { margin: 0 0 0 90px; } }
+@keyframes packetsv { to { background-position: 0 24px; } }
+.rlib { position: absolute; inset: 0; padding: 4cqw 4.5cqw; display: grid; align-content: start; gap: 3cqw; background: radial-gradient(60% 60% at 80% 10%, rgba(192,79,191,.3), transparent 70%); }
+.rlh { display: flex; justify-content: space-between; font-size: 2.8cqw; color: #c9ccd4; } .rlh b { color: var(--text); font-size: 3.2cqw; }
+.rrow { display: flex; gap: 2cqw; }
+.rrow .rc { flex: none; width: 16cqw; display: grid; gap: 1cqw; }
+.rrow .cover { width: 100%; border-radius: 1.4cqw; cursor: default; }
+.rrow .cover > span { font-size: 2cqw; left: 1.2cqw; right: 1.2cqw; bottom: 1.2cqw; }
+.rrow .rc.on .cover { box-shadow: 0 0 0 .5cqw var(--text); transform: scale(1.05); }
+.rrow small { font-size: 1.9cqw; color: var(--teal); white-space: nowrap; }
+.rrow small.here { color: var(--muted); }
+.rlaunch { position: absolute; inset: 0; display: grid; align-content: center; justify-items: start; gap: 2.4cqw; padding: 8cqw; background: linear-gradient(135deg, #1c1730, #0b0c10); }
+.rlaunch .eye { font: 600 2.6cqw/1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: var(--teal); }
+.rlaunch b { font: 800 6cqw/1 var(--display); letter-spacing: -0.02em; }
+.rlaunch .step { font-size: 3.2cqw; color: #c9ccd4; min-height: 1.3em; }
+.rlaunch .bar { width: 50%; height: .8cqw; border-radius: 1cqw; background: rgba(244,245,247,.12); overflow: hidden; display: block; }
+.rlaunch .bar i { display: block; height: 100%; width: 0; background: var(--teal); transition: width .5s var(--ease); }
+.rpts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+@media (max-width: 900px) { .rpts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .rpts { grid-template-columns: minmax(0, 1fr); } }
+.rpts > div { background: var(--surface); border-radius: 14px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+.rpts svg, .clist svg { width: 34px; height: 34px; padding: 7px; border-radius: 10px; background: rgba(79,195,201,.12); fill: none; stroke: var(--teal); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.rmore { margin-top: 18px; }
+.rpts b { font-size: 15px; } .rpts span { font-size: 13.5px; color: var(--muted); line-height: 1.45; }
+
+/* ---------- Themes and languages ---------- */
+.cgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.cgrid .cpanel { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; column-gap: 28px; }
+.cgrid .ctop { grid-column: 1 / -1; }
+@media (max-width: 860px) { .cgrid .cpanel { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .cgrid { grid-template-columns: minmax(0, 1fr); } }
+.cpanel { background: var(--surface); border-radius: 16px; padding: clamp(16px, 2vw, 22px); display: grid; gap: 14px; align-content: start; min-width: 0; }
+.ctop { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ctop h3 { font: 800 22px/1 var(--display); letter-spacing: -0.02em; }
+.cshot { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgba(244,245,247,.08); }
+.cshot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .45s var(--ease); }
+.clist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.clist li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; color: #d6d8de; }
+.lmock { aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; container-type: inline-size; background: radial-gradient(60% 70% at 80% 10%, rgba(79,195,201,.3), transparent 70%), radial-gradient(50% 60% at 15% 90%, rgba(87,40,154,.45), transparent 70%), #0b0c10; display: grid; grid-template-rows: auto 1fr; box-shadow: 0 0 0 1px rgba(244,245,247,.08); }
+.ltabs { justify-self: center; margin-top: 3cqw; display: flex; gap: .6cqw; padding: .6cqw; border-radius: 99px; background: rgba(42,44,54,.7); max-width: 94%; overflow: hidden; }
+.ltabs span { font-size: 2.6cqw; padding: 1.1cqw 2cqw; border-radius: 99px; color: #c9ccd4; white-space: nowrap; }
+.ltabs span:first-child { background: var(--text); color: var(--ink); font-weight: 600; }
+.lbody { padding: 4cqw 5cqw; display: grid; gap: 2.4cqw; align-content: end; }
+.lrow { font-size: 3cqw; font-weight: 600; }
+.lcards { display: flex; gap: 2cqw; } .lcards i { width: 15cqw; aspect-ratio: 3 / 4; border-radius: 1.4cqw; background: linear-gradient(160deg, #57289a, #1c1730); }
+.lcards i:nth-child(2) { background: linear-gradient(160deg, #0b3a44, #4fc3c9); } .lcards i:nth-child(3) { background: linear-gradient(160deg, #c04fbf, #1c1730); }
+.lacts { display: flex; gap: 2cqw; align-items: center; }
+.lplay { font-size: 3cqw; padding: 1.4cqw 3cqw; border-radius: 99px; background: var(--text); color: var(--ink); display: inline-flex; gap: 1.2cqw; align-items: center; }
+.lplay .g { font-size: 2.4cqw; }
+.lvia { font-size: 2.4cqw; color: var(--teal); border: 1px solid rgba(79,195,201,.45); padding: .8cqw 1.6cqw; border-radius: 99px; }
+.swapl { animation: swap .35s var(--ease); }
+.lchips { display: flex; flex-wrap: wrap; gap: 6px; }
+.lchips button { border: 0; background: rgba(244,245,247,.06); color: #c9ccd4; font: 500 13px var(--body); padding: 6px 10px; border-radius: 999px; cursor: pointer; display: inline-flex; gap: 5px; align-items: center; }
+.lchips button[aria-pressed="true"] { background: var(--text); color: var(--ink); }
+.lchips button i { font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal); }
+.lchips button[aria-pressed="true"] i { color: #1d6b70; }
+.lnote { font-size: 13px; color: var(--muted); }
+
+
+/* Streaming, revisited */
+.rlab { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; color: #c9ccd4; }
+.rzz { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2cqw; color: #5b5f6b; font-size: 5cqw; transition: opacity .4s; }
+.rzz svg { width: 12cqw; height: 12cqw; fill: none; stroke: currentColor; stroke-width: 1.6; }
+.rpc:not(.sleep) .rzz { opacity: 0; }
+.rflow i { height: 3px; }
+.rflow span { display: grid; justify-items: center; gap: 2px; margin-top: 44px; }
+.rflow span b { font-size: 12px; color: var(--text); }
+.rdemo.stream .rflow span b { color: var(--teal); }
+.rctl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.rtv { transition: max-width .5s var(--ease), border-radius .5s var(--ease), padding .5s var(--ease); }
+.rtv.phone { max-width: 360px; border-radius: 26px; padding: 8px 14px; }
+.rtv.phone .rscr { aspect-ratio: 19.5 / 9; border-radius: 14px; }
+.rtv.deck { max-width: 460px; border-radius: 40px; padding: 12px 22%; background: linear-gradient(#2a2c33, #17181d); }
+.rtv.deck .rscr { aspect-ratio: 16 / 10; }
+@media (max-width: 820px) { .rflow span { margin: 0 0 0 110px; } }
+
+
+/* language picker */
+.langpick { padding: 0 10px 0 9px; height: 36px; gap: 6px; position: relative; }
+.langpick svg { width: 16px; height: 16px; fill: none; stroke: var(--muted); stroke-width: 1.7; flex: none; }
+.langpick select { appearance: none; -webkit-appearance: none; border: 0; background: transparent; color: var(--text); font: 600 13px var(--body); padding: 0 14px 0 0; cursor: pointer; max-width: 150px; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: right 4px center, right 0 center; background-size: 4px 4px, 4px 4px; background-repeat: no-repeat; }
+.langpick select:focus-visible { outline: none; }
+.langpick:focus-within { border-color: var(--accent); }
+.langpick option { color: #0b0c10; }
+@media (max-width: 480px) { .langpick select { max-width: 96px; } }
+
+
+/* CJK: big italic display titles wrap mid-word at Latin sizes */
+:lang(ja) .hero h1, :lang(zh) .hero h1, :lang(ko) .hero h1 { font-size: clamp(30px, 3.5vw, 50px); line-height: 1.12; letter-spacing: 0; }
+:lang(ja) .hero .t2, :lang(zh) .hero .t2, :lang(ko) .hero .t2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15; letter-spacing: 0; }
+:lang(ja) h2, :lang(zh) h2, :lang(ko) h2 { letter-spacing: 0; line-height: 1.15; font-size: clamp(26px, 3.4vw, 46px); }
+:lang(ko) .hero h1, :lang(ko) h2, :lang(ko) .hero .t2 { word-break: keep-all; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .story { height: auto; } .story .pin { position: static; height: auto; } .story .scene { height: 420px; } .story .prog { display: none; }
+}
+
+
+/* ================= Help page: remote play. Everything above is the site's own stylesheet (landing/template.html). ================= */
+.hhero { position: relative; isolation: isolate; padding-block: clamp(48px, 7vw, 96px) clamp(8px, 2vw, 24px); }
+.hhero::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); z-index: -1; background: linear-gradient(180deg, transparent 55%, var(--ink)), radial-gradient(50% 70% at 80% 40%, rgba(87,40,154,.6), transparent 70%), radial-gradient(40% 60% at 5% 90%, rgba(79,195,201,.16), transparent 70%), var(--ink); }
+.hhero .htop { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); gap: clamp(28px, 4.5vw, 64px); align-items: center; }
+@media (max-width: 980px) { .hhero .htop { grid-template-columns: minmax(0, 1fr); } }
+.hhero .info { display: grid; gap: 18px; align-content: center; }
+.hhero h1 { font: 900 italic clamp(40px, 4.4vw, 62px)/0.94 var(--display); letter-spacing: -0.04em; }
+.hhero h1 span { display: block; color: var(--accent); }
+.hhero .desc { font-size: clamp(16.5px, 1.7vw, 19px); color: #d6d8de; max-width: 560px; }
+.hhero .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+.hhero .pills span { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: rgba(42,44,54,.7); border: 1px solid var(--line); }
+.hhero .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+.hhero .rdemo { box-shadow: 0 50px 140px -40px rgba(139,92,246,.6), 0 30px 60px -24px rgba(0,0,0,.8); }
+.hhero .rdemo { grid-template-columns: minmax(0, .85fr) 76px minmax(0, 1.25fr); }
+@media (max-width: 560px) { .hhero .rdemo { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
+.hhero .rpcui { gap: 3.4cqw; }
+.hhero .rpcui .tick { display: flex; gap: 2cqw; align-items: center; }
+.hhero .rpcui .tick::before { content: ""; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--green); flex: none; }
+.rlib .rrow .cover { box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
+.rlib .rrow .rc:first-child .cover { box-shadow: 0 0 0 .5cqw var(--text); transform: scale(1.05); }
+.rlib .lplay { justify-self: start; display: inline-flex; gap: 1.2cqw; align-items: center; background: var(--text); color: var(--ink); font: 700 2.6cqw/1 var(--body); padding: 1.3cqw 2.4cqw; border-radius: 99px; }
+.rlib .ttl { font: 800 5cqw/1 var(--display); letter-spacing: -0.02em; }
+
+/* steps: two app panels, like the app's own settings screens */
+.steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 820px) { .steps { grid-template-columns: minmax(0, 1fr); } }
+.step { background: rgba(42,44,54,.45); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 14px; padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 16px; align-content: start; }
+.step .num { display: flex; gap: 14px; align-items: center; }
+.step .num b { font: 900 italic 44px/1 var(--display); letter-spacing: -0.04em; color: var(--pc, var(--teal)); }
+.step .num span { font: 600 13px/1.3 var(--body); color: var(--muted); }
+.step h3 { font-size: clamp(21px, 2vw, 26px); letter-spacing: -0.02em; line-height: 1.1; }
+.step ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: st; }
+.step li { counter-increment: st; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; color: #d6d8de; }
+.step li::before { content: counter(st); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--glass); font: 700 13px/1 var(--body); color: var(--text); }
+.step li b { color: var(--text); }
+.step .hint { border-top: 1px solid var(--line); padding-top: 14px; }
+.menu-path { white-space: nowrap; font-weight: 600; color: var(--text); }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tiles span { display: flex; gap: 9px; align-items: center; background: var(--surface); border-radius: 10px; padding: 9px 11px; font-size: 13px; color: #d6d8de; }
+.tiles span::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--green); flex: none; box-shadow: 0 0 0 3px rgba(69,178,107,.2); }
+
+/* "what GameUnite does": the amber band's panels */
+.band .rpts > div { background: var(--surface); color: var(--text); box-shadow: 0 28px 60px -20px rgba(11,12,16,.55); }
+.band .rpts svg { background: rgba(217,178,58,.14); stroke: var(--amber); }
+.rpts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .rpts.three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .rpts.three { grid-template-columns: minmax(0, 1fr); } }
+.nerds { display: grid; gap: 10px; margin-top: 22px; }
+.nerd { background: rgba(11,12,16,.1); border-radius: 14px; padding: 14px 18px; }
+.nerd summary { font-size: 15.5px; }
+.nerd[open] summary { margin-bottom: 8px; }
+.nerd p { color: rgba(11,12,16,.85); font-size: 15px; }
+.nerd p + p { margin-top: 8px; }
+.nerd b { color: #0b0c10; }
+.nerd code { color: #0b0c10; background: rgba(255,255,255,.35); padding: 1px 5px; border-radius: 4px; }
+.nerd a { color: #0b0c10; font-weight: 600; }
+.band .redo { margin-top: 18px; color: rgba(11,12,16,.85); }
+.band .redo b { color: #0b0c10; }
+
+/* wake-up: the teal-band panels, then the ways from away, one controller button each */
+.wgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 900px) { .wgrid { grid-template-columns: minmax(0, 1fr); } }
+.wcard { background: var(--surface); color: var(--text); border-radius: 14px; padding: 20px 22px; display: grid; gap: 8px; align-content: start; box-shadow: 0 28px 60px -20px rgba(11,12,16,.55); }
+.wcard h3 { font-size: 19px; letter-spacing: -0.015em; }
+.wcard p { font-size: 14.5px; color: #c9ccd4; }
+.wcard p + p { margin-top: 2px; }
+.wcard em { color: var(--text); font-style: normal; font-weight: 600; }
+.away { margin-top: clamp(40px, 5vw, 64px); display: grid; gap: 14px; }
+.away h3 { font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -0.03em; font-style: italic; font-weight: 900; }
+.away > p { color: rgba(11,12,16,.8); }
+.ways { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1000px) { .ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .ways { grid-template-columns: minmax(0, 1fr); } }
+.way { background: var(--surface); color: var(--text); border-radius: 14px; padding: 18px; display: grid; gap: 6px; align-content: start; box-shadow: 0 28px 60px -20px rgba(11,12,16,.55); }
+.way .tag { font: 600 12px/1 var(--body); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+.way .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+.way h3 { font-size: 17px; letter-spacing: -0.015em; line-height: 1.2; }
+.way p { font-size: 14px; color: #c9ccd4; }
+.band .vpn { margin-top: 4px; font-size: 14.5px; color: rgba(11,12,16,.8); }
+.band .vpn code, .way code { color: #0b0c10; background: rgba(255,255,255,.35); padding: 1px 5px; border-radius: 4px; }
+.way code { color: var(--teal); background: var(--ink); }
+
+/* troubleshooting: the site's FAQ, with lists inside */
+.faq details > div { padding-bottom: 18px; display: grid; gap: 8px; }
+.faq details > div p { color: var(--muted); padding: 0; }
+.faq details > div b { color: var(--text); }
+.ports { margin-top: clamp(40px, 5vw, 56px); display: grid; gap: 12px; }
+.ports h3 { font-size: clamp(22px, 2.4vw, 28px); letter-spacing: -0.02em; }
+.ptable { background: var(--surface); border-radius: 14px; overflow: hidden; }
+.ptable > div { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr) minmax(0, 1.4fr); gap: 14px; padding: 14px 18px; font-size: 14.5px; }
+.ptable > div + div { border-top: 1px solid var(--line); }
+.ptable > div:first-child { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.ptable b { font-weight: 600; }
+.ptable span:nth-child(2) { display: flex; flex-wrap: wrap; gap: 4px 10px; align-content: start; }
+.ptable span:last-child { color: var(--muted); }
+@media (max-width: 640px) { .ptable > div { grid-template-columns: minmax(0, 1fr); gap: 4px; } .ptable > div:first-child { display: none; } }
+.notify .btn { margin-top: 4px; }
+.back { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); text-decoration: none; font-size: 14px; }
+.back:hover { color: var(--text); }
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Navigation"><div class="wrap">
+  <a href="../" aria-label="GameUnite, l'accueil du site"><img src="../assets/logo/wordmark.png" alt="gameunite" width="113" height="24"></a>
+  <div class="links" id="navLinks"><a href="#principe">Le principe</a><a href="#installer">Installer</a><a href="#reveil">Réveiller le PC</a><a href="#depannage">Dépannage</a><a href="https://github.com/Wabfall/GameUnite">GitHub</a></div>
+  <div class="tools">
+    <label class="pill langpick" title="Langue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3C9.5 5.6 8.2 8.6 8.2 12s1.3 6.4 3.8 9"/></svg><span class="lcode" id="langCode" aria-hidden="true">FR</span><select id="langSel" aria-label="Langue"></select></label>
+    <button class="pill icon" id="snd" aria-pressed="true" aria-label="Couper les sons" title="Couper les sons"></button>
+    <button class="pill icon menu" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Menu"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+</div></nav>
+
+<main>
+<div class="wrap" id="pages">
+
+  <!-- Hero: the PC in the study, the TV in the living room -->
+  <section class="hhero" id="top" data-dot="0" aria-label="Jouer à distance avec GameUnite">
+    <div class="htop">
+      <div class="info">
+        <a class="back" href="../">← GameUnite</a>
+        <span class="kicker"><i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Aide · Streaming<b class="beta">bêta</b></span></span>
+        <h1>Joue aux jeux de ton PC<span>depuis une autre pièce</span></h1>
+        <p class="desc">Le PC du bureau fait tourner le jeu ; la télé du salon, le téléphone ou le portable l'affiche. GameUnite installe ce qui manque, associe tes appareils et réveille le PC : tu choisis un jeu, tu joues.</p>
+        <div class="pills"><span>Windows, Linux, macOS, Android</span><span>Apollo ou Sunshine</span><span>Moonlight</span><span>Réveil du PC</span></div>
+        <div class="ctas"><a class="btn primary" href="#installer">Installer en deux étapes</a><a class="btn" href="#depannage">Ça ne marche pas</a></div>
+      </div>
+      <div class="rdemo stream" aria-label="Le PC qui a les jeux envoie l'image à la télé du salon par Moonlight, sur le réseau local.">
+        <div class="rside">
+          <span class="rlab">Au bureau · le PC qui a les jeux</span>
+          <div class="rpc"><div class="rscr"><div class="rpcui"><b>Bureau-PC</b><span>Laisser d'autres appareils jouer à mes jeux</span><span class="tick">Streaming : Apollo</span><span class="tick">Prêt pour le jeu à distance</span></div></div><i class="rstand"></i></div>
+        </div>
+        <div class="rflow" aria-hidden="true"><i></i><span><b>Moonlight</b>réseau local</span></div>
+        <div class="rside">
+          <span class="rlab">Au salon · la télé</span>
+          <div class="rtv"><div class="rscr">
+            <div class="rlib">
+              <div class="rlh"><b>Accueil</b><span>20:42</span></div>
+              <span class="ttl">Harbor Ghosts</span>
+              <div class="rrow"><div class="rc"><div class="cover drawn" style="background:url(../assets/covers/harbor-ghosts.jpg) center / cover no-repeat, #1c1730"><span>Harbor Ghosts</span></div></div><div class="rc"><div class="cover drawn" style="background:url(../assets/covers/lantern-valley.jpg) center / cover no-repeat, #1c1730"><span>Lantern Valley</span></div></div><div class="rc"><div class="cover drawn" style="background:url(../assets/covers/kite-kingdom.jpg) center / cover no-repeat, #1c1730"><span>Kite Kingdom</span></div></div><div class="rc"><div class="cover drawn" style="background:url(../assets/covers/copper-comet.jpg) center / cover no-repeat, #1c1730"><span>Copper Comet</span></div></div><div class="rc"><div class="cover drawn" style="background:url(../assets/covers/neon-harbor.jpg) center / cover no-repeat, #1c1730"><span>Neon Harbor</span></div></div></div>
+              <span class="lplay">Jouer sur Bureau-PC</span>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The three programs -->
+  <section class="block band" id="principe" data-dot="1" style="--bandc:var(--teal)">
+    <div class="head"><span class="kicker"><i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Le principe</span></span><h2>Trois logiciels, chacun son rôle</h2><p>Tu n'en ouvres qu'un : GameUnite. Il s'occupe des deux autres.</p></div>
+    <div class="wgrid">
+      <div class="wcard"><span class="kicker" style="color:var(--teal)">Sur le PC</span><h3>GameUnite</h3><p>Partage la ludothèque du PC avec tes appareils. Quand l'un d'eux demande un jeu, il réveille le PC et le lance.</p></div>
+      <div class="wcard"><span class="kicker" style="color:var(--amber)">Sur le PC</span><h3>Apollo ou Sunshine</h3><p>Filme l'écran du PC et l'envoie avec le son. Apollo crée un écran virtuel à la taille de ton appareil ; Sunshine marche aussi sous Linux et macOS.</p><p>Déjà installé ? GameUnite s'en sert tel quel.</p></div>
+      <div class="wcard"><span class="kicker" style="color:var(--magenta)">Sur l'appareil</span><h3>Moonlight</h3><p>Affiche le jeu et renvoie la manette au PC. GameUnite l'ouvre au bon moment : tu ne le lances jamais toi-même.</p></div>
+    </div>
+  </section>
+
+  <!-- Two steps -->
+  <section class="block" id="installer" data-dot="0">
+    <div class="head"><span class="kicker"><i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Installer</span></span><h2>Deux étapes, une seule fois</h2><p>Installe GameUnite sur le PC qui a les jeux et sur l'appareil où tu veux jouer. Ensuite :</p></div>
+    <div class="steps">
+      <article class="step" style="--pc:var(--teal)">
+        <div class="num"><b>1</b><span>Sur le PC qui a les jeux</span></div>
+        <h3>Partage le PC</h3>
+        <ol>
+          <li><span>Ouvre <span class="menu-path">Réglages › Partager ce PC</span>.</span></li>
+          <li><span>Active <b>Laisser d'autres appareils jouer à mes jeux</b>.</span></li>
+          <li><span>Appuie sur <b>Préparer ce PC</b>. Windows te demande une fois les droits d'administrateur.</span></li>
+        </ol>
+        <div class="tiles" aria-label="Les quatre cases de Partager ce PC"><span>Streaming</span><span>Application GameUnite</span><span>Pare-feu</span><span>Réveil du PC</span></div>
+        <p class="hint">Le PC est prêt quand ses cases sont vertes. Sous Linux et macOS, il n'y en a que deux : le pare-feu et le réveil se règlent dans ton système.</p>
+      </article>
+      <article class="step" style="--pc:var(--magenta)">
+        <div class="num"><b>2</b><span>Sur l'appareil où tu joues</span></div>
+        <h3>Associe l'appareil</h3>
+        <ol>
+          <li><span>Ouvre <span class="menu-path">Réglages › Jouer à distance</span>, choisis ton PC et <b>Associer</b>.</span></li>
+          <li><span>Tape les six chiffres que le PC affiche.</span></li>
+          <li><span>GameUnite prépare Moonlight et l'associe au PC. Quand il affiche <b>C'est prêt</b>, les jeux du PC sont dans ta ludothèque.</span></li>
+        </ol>
+        <p class="hint">Ton PC n'apparaît pas, par exemple à travers un VPN ? <b>Ajouter un PC par adresse</b>, avec l'adresse du PC suivie de <code>:47800</code>.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- What GameUnite does by itself -->
+  <section class="block band" id="auto" data-dot="4" style="--bandc:var(--amber)">
+    <div class="head"><span class="kicker"><i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Zéro réglage</span></span><h2>Ce que GameUnite fait pour toi</h2><p>Comme pour les émulateurs : s'il trouve un logiciel déjà installé, il s'en sert ; sinon, il l'installe depuis sa source officielle et le règle.</p></div>
+    <div class="rpts three">
+      <div><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="2"/><rect x="4" y="13" width="16" height="7" rx="2"/><path d="M8 7.5h.01M8 16.5h.01"/></svg><b>Apollo</b><span>Aucun logiciel de streaming sur un PC Windows ? GameUnite installe Apollo, lui crée un mot de passe et le garde dans le coffre de Windows.</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><b>Moonlight</b><span>Absent de l'appareil ? GameUnite l'installe, comme un émulateur. Sur Android, il vient du Play Store.</span></div>
+      <div><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="10" rx="2"/><path d="M8 12h.01M11 12h.01M14 12h.01M17 12h.01"/></svg><b>Le code de Moonlight</b><span>Moonlight demande un code au PC : GameUnite le lui transmet. Tu n'as rien à taper.</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Le pare-feu</b><span>Les connexions de GameUnite et du streaming sont autorisées, même après une fenêtre « Autoriser l'accès ? » refusée.</span></div>
+      <div><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4M10 8.5l4 1.5-4 1.5z"/></svg><b>L'application GameUnite</b><span>Ajoutée à Apollo ou Sunshine : c'est elle que Moonlight ouvre pour lancer ton jeu.</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M12 3v8"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></svg><b>Le réveil</b><span>Activé côté Windows sur la carte Ethernet du PC.</span></div>
+    </div>
+    <div class="nerds">
+      <details class="nerd"><summary>Tu avais déjà Sunshine ou Apollo ?</summary>
+        <p>GameUnite s'en sert sans toucher à ses réglages, mais il ne connaît pas son mot de passe. La première fois qu'un appareil s'associe, le PC te laisse choisir :</p>
+        <p><b>Donner le mot de passe une fois.</b> GameUnite le garde dans le coffre du système et associera seul tes prochains appareils.</p>
+        <p><b>Ou taper le code toi-même</b> dans la page de Sunshine ou Apollo qu'il t'ouvre, onglet PIN.</p>
+      </details>
+      <details class="nerd"><summary>Partager un PC sous Linux ou macOS</summary>
+        <p>Apollo n'existe que pour Windows. Installe <a href="https://app.lizardbyte.dev/Sunshine/">Sunshine</a> toi-même : <b>Préparer ce PC</b> lui ajoute ensuite l'application GameUnite.</p>
+      </details>
+      <details class="nerd"><summary>Jouer depuis Android</summary>
+        <p>Moonlight pour Android choisit son propre code et ne laisse pas GameUnite le transmettre. La première fois, il l'affiche : tape-le sur le PC, dans la page de Sunshine ou Apollo (<code>https://localhost:47990</code>, onglet PIN).</p>
+      </details>
+    </div>
+    <p class="redo">Installé Apollo ou Sunshine après coup, ou changé de l'un à l'autre ? <b>Préparer ce PC</b> refait tout.</p>
+  </section>
+
+  <!-- Wake-on-LAN -->
+  <section class="block band" id="reveil" data-dot="2" style="--bandc:var(--magenta)">
+    <div class="head"><span class="kicker"><i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Réveil</span></span><h2>Réveiller le PC à distance</h2><p>Quand le PC dort, GameUnite lui envoie un « paquet magique » (Wake-on-LAN) avant de lancer le jeu. Pour qu'il l'entende, trois choses à faire une fois :</p></div>
+    <div class="wgrid">
+      <div class="wcard"><h3>Branché en Ethernet</h3><p>Une carte Wi-Fi ne réveille presque jamais un PC. Un adaptateur CPL fait l'affaire, même lent : il ne sert qu'au réveil, le jeu peut passer par le Wi-Fi.</p></div>
+      <div class="wcard"><h3>En veille, pas éteint</h3><p>Éteint, le PC ne se réveille que si sa carte mère le permet et que le démarrage rapide de Windows est désactivé.</p></div>
+      <div class="wcard"><h3>L'option du BIOS</h3><p>Active le réveil par le réseau. Selon la marque : <em>Wake on LAN</em>, <em>Power On By PCI-E</em> ou <em>Resume by LAN</em>.</p><p>Désactive <em>ErP</em> ou <em>Deep Sleep</em> s'il y en a : ils coupent la carte réseau pendant la veille.</p></div>
+    </div>
+    <div class="away">
+      <h3>Et quand tu n'es pas chez toi ?</h3>
+      <p>Le paquet de réveil ne sort pas de ton réseau : il ne traverse ni Internet ni la plupart des VPN. Il faut un relais dans la maison. Du plus simple au plus bricolé :</p>
+      <div class="ways">
+        <div class="way" style="--c:var(--green)"><span class="tag">Le plus simple</span><h3>Laisser le PC allumé</h3><p>Seul l'écran se met en veille. Aucun réglage, mais le PC consomme.</p></div>
+        <div class="way" style="--c:var(--teal)"><span class="tag">Si ta box le propose</span><h3>Le réveil de la box</h3><p>Beaucoup de box et de routeurs (FRITZ!Box, Asus, OpenWrt…) ont un bouton « réveiller cet appareil », utilisable de loin.</p></div>
+        <div class="way" style="--c:var(--amber)"><span class="tag">Avec un VPN</span><h3>Un appareil toujours allumé</h3><p>Un NAS ou un Raspberry Pi chez toi envoie le paquet : <code>wakeonlan AA:BB:CC:DD:EE:FF</code>. Tu t'y connectes par ton VPN.</p></div>
+        <div class="way" style="--c:var(--magenta)"><span class="tag">Bricolé mais fiable</span><h3>Une prise connectée</h3><p>Avec l'option du BIOS « rallumer après une coupure de courant », couper puis remettre la prise démarre le PC.</p></div>
+      </div>
+      <p class="vpn">Une fois le PC réveillé, le jeu à distance passe par un VPN (WireGuard, Tailscale…) : associe le PC par son adresse, par exemple <code>192.168.1.4:47800</code>.</p>
+    </div>
+  </section>
+
+  <!-- Troubleshooting -->
+  <section class="block" id="depannage" data-dot="0">
+    <div class="head"><span class="kicker"><i class="dots" aria-hidden="true"><b></b><b></b><b></b><b></b></i><span>Dépannage</span></span><h2>Quand ça ne marche pas</h2></div>
+    <div class="faq">
+      <details open><summary>Le PC n'apparaît pas sur l'autre appareil</summary><div>
+        <p>Les deux appareils doivent être sur le même réseau. À travers un VPN, la détection ne passe pas : <b>Ajouter un PC par adresse</b>, avec l'adresse du PC suivie de <code>:47800</code>.</p>
+        <p>Si le PC a deux connexions (Ethernet et Wi-Fi), son adresse change selon celle qui est active. Réserve-lui une adresse fixe dans ta box (« bail DHCP statique »).</p>
+      </div></details>
+      <details><summary>GameUnite dit que le PC n'est pas prêt</summary><div>
+        <p>Une des cases de <span class="menu-path">Réglages › Partager ce PC</span> n'est pas verte. Sur le PC, appuie sur <b>Préparer ce PC</b> : il refait tout.</p>
+      </div></details>
+      <details><summary>Le PC est allumé mais ne répond pas</summary><div>
+        <p>C'est presque toujours le pare-feu : une fenêtre « Autoriser l'accès ? » fermée sans répondre laisse un blocage. <b>Préparer ce PC</b> le retire.</p>
+        <p>Si Windows a classé ton réseau en « Public », GameUnite n'accepte que les appareils du même réseau local. Passe-le en « Privé » dans les paramètres réseau de Windows si tu passes par un VPN.</p>
+      </div></details>
+      <details><summary>Le PC me demande le mot de passe de Sunshine ou Apollo</summary><div>
+        <p>Tu avais installé Sunshine ou Apollo toi-même : GameUnite ne connaît pas son mot de passe. Donne-le une fois, ou tape le code de Moonlight dans la page qu'il t'ouvre (onglet PIN).</p>
+        <p>Mot de passe oublié ? Il se change dans la page de Sunshine ou Apollo : <code>https://localhost:47990</code>.</p>
+      </div></details>
+      <details><summary>« Moonlight pas encore associé », ou Moonlight se ferme aussitôt</summary><div>
+        <p>Le PC n'a pas reçu le code de Moonlight à temps. Ouvre Moonlight, choisis ton PC : il affiche un code à quatre chiffres, à taper sur le PC dans la page de Sunshine ou Apollo (onglet PIN).</p>
+      </div></details>
+      <details><summary>L'image saccade</summary><div>
+        <p>Branche l'appareil en Ethernet ou mets-le en Wi-Fi 5 GHz. Un CPL lent suffit pour réveiller le PC, pas pour l'image : si le PC a aussi le Wi-Fi, associe-le par l'adresse de sa carte Wi-Fi.</p>
+      </div></details>
+      <details><summary>Le PC ne se réveille pas</summary><div>
+        <p>Vérifie dans l'ordre : le câble Ethernet (ou le CPL) est branché, le PC est en veille et pas éteint, l'option est active dans le BIOS. Hors de chez toi, il faut un relais (voir plus haut).</p>
+      </div></details>
+    </div>
+
+    <div class="ports">
+      <h3>Les ports utilisés</h3>
+      <p class="muted">Utile seulement si tu as un autre pare-feu que celui de Windows.</p>
+      <div class="ptable">
+        <div><span>Logiciel</span><span>Ports</span><span>À quoi ça sert</span></div>
+        <div><b>GameUnite</b><span><code>TCP 47800</code></span><span>Ludothèque partagée, lancement des jeux, association</span></div>
+        <div><b>Apollo / Sunshine</b><span><code>TCP 47984, 47989, 47990, 48010</code> <code>UDP 47998–48000</code></span><span>L'image, le son et la manette (47990 : sa page de réglages)</span></div>
+        <div><b>Réveil</b><span><code>UDP 9</code> <code>UDP 7</code></span><span>Le paquet magique</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="notify" id="notify">
+    <h2>Toujours bloqué ?</h2><p>Ouvre une question sur GitHub en disant ce que GameUnite affiche : on cherche avec toi.</p>
+    <a class="btn primary" href="https://github.com/Wabfall/GameUnite/issues">Poser une question sur GitHub</a>
+  </section>
+
+  <footer>
+    <img src="../assets/logo/wordmark.png" alt="gameunite" width="104" height="22">
+    <p>Fait par Wabfall et les contributeurs de GameUnite · GPL-3.0-or-later</p>
+    <p>Apollo, Sunshine et Moonlight sont des logiciels libres développés par leurs propres équipes ; GameUnite n'y est pas affilié.</p>
+    <div class="links"><a href="../">GameUnite</a><a href="https://github.com/Wabfall/GameUnite">Code source</a><a href="https://tools.chevrollier.dev/">Les autres outils du même auteur</a></div>
+  </footer>
+</div>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- toast
+  var toastT = 0; function say(m) { var t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(function () { t.hidden = true; }, 3200); }
+
+  // ---------- sounds (the site's: the same switch, remembered across both pages)
+  var sound = true, ac = null;
+  try { if (localStorage.getItem("gu-sound") === "off") sound = false; } catch (e) {}
+  var ICON_ON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>', ICON_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m16 9 6 6M22 9l-6 6"/></svg>';
+  function paintSound() { var b = $("snd"); b.setAttribute("aria-pressed", String(sound)); b.innerHTML = sound ? ICON_ON : ICON_OFF; var l = T(sound ? "Couper les sons" : "Activer les sons"); b.setAttribute("aria-label", l); b.title = l; }
+  function blip(f) { if (!sound) return; try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); var o = ac.createOscillator(), g = ac.createGain(); o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(.05, ac.currentTime); g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + .09); o.connect(g).connect(ac.destination); o.start(); o.stop(ac.currentTime + .1); } catch (e) {} }
+  $("snd").addEventListener("click", function () { sound = !sound; try { localStorage.setItem("gu-sound", sound ? "on" : "off"); } catch (e) {} paintSound(); blip(660); });
+  document.querySelectorAll("details").forEach(function (d) { d.addEventListener("toggle", function () { blip(d.open ? 620 : 480); }); });
+  document.querySelectorAll(".btn, nav.top .links a").forEach(function (a) { a.addEventListener("click", function () { blip(700); }); });
+
+  // ---------- nav: a menu on phones, and the section you are in lit up
+  var navEl = document.querySelector("nav.top"), menuBtn = $("menuBtn");
+  function menu(open) { navEl.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", String(open)); }
+  menuBtn.addEventListener("click", function (e) { e.stopPropagation(); menu(!navEl.classList.contains("open")); });
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href^="#"]'); if (navEl.classList.contains("open") && (a || !navEl.contains(e.target))) menu(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && navEl.classList.contains("open")) { menu(false); menuBtn.focus(); } });
+  addEventListener("resize", function () { if (innerWidth > 820) menu(false); });
+  var OWNER = { principe: "#principe", installer: "#installer", auto: "#installer", reveil: "#reveil", depannage: "#depannage" };
+  var spyLinks = document.querySelectorAll("#navLinks a[href^='#']"), spyCur = null;
+  function spy() {
+    var y = innerHeight * .4, own = null;
+    Object.keys(OWNER).forEach(function (id) { var r = $(id).getBoundingClientRect(); if (r.top <= y && r.bottom > y) own = OWNER[id]; });
+    if (own === spyCur) return; spyCur = own;
+    spyLinks.forEach(function (a) { if (a.getAttribute("href") === own) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  var spyTick = false; addEventListener("scroll", function () { if (!spyTick) { spyTick = true; requestAnimationFrame(function () { spyTick = false; spy(); }); } }, { passive: true });
+
+  // ---------- page language: the site's choice (gu-lang), every visible string looked up by its French text
+  var I18N = {"title":"Jouer à distance · Aide GameUnite","langs":{"en":{"Le principe":"How it works","Installer":"Install","Réveiller le PC":"Waking the PC","Dépannage":"Troubleshooting","← GameUnite":"← GameUnite","Aide · Streaming":"Help · Streaming","bêta":"beta","Joue aux jeux de ton PC":"Play your PC's games","depuis une autre pièce":"from another room","Le PC du bureau fait tourner le jeu ; la télé du salon, le téléphone ou le portable l'affiche. GameUnite installe ce qui manque, associe tes appareils et réveille le PC : tu choisis un jeu, tu joues.":"The PC in the office runs the game; the living-room TV, your phone or your laptop shows it. GameUnite installs what's missing, pairs your devices and wakes the PC: you pick a game, you play.","Windows, Linux, macOS, Android":"Windows, Linux, macOS, Android","Apollo ou Sunshine":"Apollo or Sunshine","Réveil du PC":"PC wake-up","Installer en deux étapes":"Set up in two steps","Ça ne marche pas":"It doesn't work","Au bureau · le PC qui a les jeux":"In the office · the PC that has the games","Laisser d'autres appareils jouer à mes jeux":"Let other devices play my games","Streaming : Apollo":"Streaming: Apollo","Prêt pour le jeu à distance":"Ready for remote play","réseau local":"local network","Au salon · la télé":"Living room · the TV","Accueil":"Home","Jouer sur Bureau-PC":"Play on Bureau-PC","Trois logiciels, chacun son rôle":"Three programs, one job each","Tu n'en ouvres qu'un : GameUnite. Il s'occupe des deux autres.":"You only ever open one: GameUnite. It takes care of the other two.","Sur le PC":"On the PC","Partage la ludothèque du PC avec tes appareils. Quand l'un d'eux demande un jeu, il réveille le PC et le lance.":"Shares the PC's library with your devices. When one of them asks for a game, it wakes the PC and starts it.","Filme l'écran du PC et l'envoie avec le son. Apollo crée un écran virtuel à la taille de ton appareil ; Sunshine marche aussi sous Linux et macOS.":"Captures the PC's screen and sends it with the sound. Apollo creates a virtual display the size of your device; Sunshine also runs on Linux and macOS.","Déjà installé ? GameUnite s'en sert tel quel.":"Already installed? GameUnite uses it as it is.","Sur l'appareil":"On the device","Affiche le jeu et renvoie la manette au PC. GameUnite l'ouvre au bon moment : tu ne le lances jamais toi-même.":"Shows the game and sends the controller back to the PC. GameUnite opens it at the right moment: you never start it yourself.","Deux étapes, une seule fois":"Two steps, once","Installe GameUnite sur le PC qui a les jeux et sur l'appareil où tu veux jouer. Ensuite :":"Install GameUnite on the PC that has the games and on the device you want to play on. Then:","Sur le PC qui a les jeux":"On the PC that has the games","Partage le PC":"Share the PC","Ouvre":"Open","Réglages › Partager ce PC":"Settings › Share this PC","Active":"Turn on","Appuie sur":"Press","Préparer ce PC":"Prepare this PC",". Windows te demande une fois les droits d'administrateur.":". Windows asks you for administrator rights once.","Streaming":"Streaming","Application GameUnite":"GameUnite app","Pare-feu":"Firewall","Le PC est prêt quand ses cases sont vertes. Sous Linux et macOS, il n'y en a que deux : le pare-feu et le réveil se règlent dans ton système.":"The PC is ready when its tiles are green. On Linux and macOS there are only two: the firewall and wake-up are set in your system.","Sur l'appareil où tu joues":"On the device you play on","Associe l'appareil":"Pair the device","Réglages › Jouer à distance":"Settings › Remote play",", choisis ton PC et":", pick your PC and","Associer":"Pair","Tape les six chiffres que le PC affiche.":"Type the six digits the PC shows.","GameUnite prépare Moonlight et l'associe au PC. Quand il affiche":"GameUnite gets Moonlight ready and pairs it with the PC. When it shows","C'est prêt":"All set",", les jeux du PC sont dans ta ludothèque.":", the PC's games are in your library.","Ton PC n'apparaît pas, par exemple à travers un VPN ?":"Your PC doesn't show up, over a VPN for example?","Ajouter un PC par adresse":"Add a PC by address",", avec l'adresse du PC suivie de":", with the PC's address followed by","Zéro réglage":"Zero setup","Ce que GameUnite fait pour toi":"What GameUnite does for you","Comme pour les émulateurs : s'il trouve un logiciel déjà installé, il s'en sert ; sinon, il l'installe depuis sa source officielle et le règle.":"Just like with emulators: if it finds a program already installed, it uses it; otherwise it installs it from its official source and sets it up.","Aucun logiciel de streaming sur un PC Windows ? GameUnite installe Apollo, lui crée un mot de passe et le garde dans le coffre de Windows.":"No streaming software on a Windows PC? GameUnite installs Apollo, creates its password and keeps it in the Windows credential store.","Absent de l'appareil ? GameUnite l'installe, comme un émulateur. Sur Android, il vient du Play Store.":"Not on the device? GameUnite installs it, like an emulator. On Android it comes from the Play Store.","Le code de Moonlight":"Moonlight's code","Moonlight demande un code au PC : GameUnite le lui transmet. Tu n'as rien à taper.":"Moonlight asks the PC for a code: GameUnite passes it on. You have nothing to type.","Le pare-feu":"The firewall","Les connexions de GameUnite et du streaming sont autorisées, même après une fenêtre « Autoriser l'accès ? » refusée.":"GameUnite's and the stream's connections are allowed, even after a refused “Allow access?” window.","L'application GameUnite":"The GameUnite app","Ajoutée à Apollo ou Sunshine : c'est elle que Moonlight ouvre pour lancer ton jeu.":"Added to Apollo or Sunshine: it's what Moonlight opens to start your game.","Le réveil":"Wake-up","Activé côté Windows sur la carte Ethernet du PC.":"Turned on in Windows for the PC's Ethernet adapter.","Tu avais déjà Sunshine ou Apollo ?":"Already had Sunshine or Apollo?","GameUnite s'en sert sans toucher à ses réglages, mais il ne connaît pas son mot de passe. La première fois qu'un appareil s'associe, le PC te laisse choisir :":"GameUnite uses it without touching its settings, but it doesn't know its password. The first time a device pairs, the PC lets you choose:","Donner le mot de passe une fois.":"Give the password once.","GameUnite le garde dans le coffre du système et associera seul tes prochains appareils.":"GameUnite keeps it in the system's credential store and pairs your next devices by itself.","Ou taper le code toi-même":"Or type the code yourself","dans la page de Sunshine ou Apollo qu'il t'ouvre, onglet PIN.":"in the Sunshine or Apollo page it opens for you, PIN tab.","Partager un PC sous Linux ou macOS":"Sharing a PC on Linux or macOS","Apollo n'existe que pour Windows. Installe":"Apollo is Windows-only. Install","toi-même :":"yourself:","lui ajoute ensuite l'application GameUnite.":"then adds the GameUnite app to it.","Jouer depuis Android":"Playing from Android","Moonlight pour Android choisit son propre code et ne laisse pas GameUnite le transmettre. La première fois, il l'affiche : tape-le sur le PC, dans la page de Sunshine ou Apollo (":"Moonlight for Android picks its own code and doesn't let GameUnite pass it on. The first time, it shows it: type it on the PC, in the Sunshine or Apollo page (",", onglet PIN).":", PIN tab).","Installé Apollo ou Sunshine après coup, ou changé de l'un à l'autre ?":"Installed Apollo or Sunshine afterwards, or switched from one to the other?","refait tout.":"does it all again.","Réveil":"Wake-up","Réveiller le PC à distance":"Wake the PC from afar","Quand le PC dort, GameUnite lui envoie un « paquet magique » (Wake-on-LAN) avant de lancer le jeu. Pour qu'il l'entende, trois choses à faire une fois :":"When the PC is asleep, GameUnite sends it a “magic packet” (Wake-on-LAN) before starting the game. For the PC to hear it, three things to do once:","Branché en Ethernet":"Plugged into Ethernet","Une carte Wi-Fi ne réveille presque jamais un PC. Un adaptateur CPL fait l'affaire, même lent : il ne sert qu'au réveil, le jeu peut passer par le Wi-Fi.":"A Wi-Fi card almost never wakes a PC. A powerline adapter does the job, even a slow one: it's only for waking up, the game can go over Wi-Fi.","En veille, pas éteint":"Asleep, not shut down","Éteint, le PC ne se réveille que si sa carte mère le permet et que le démarrage rapide de Windows est désactivé.":"Shut down, the PC only wakes up if its motherboard allows it and Windows Fast Startup is turned off.","L'option du BIOS":"The BIOS option","Active le réveil par le réseau. Selon la marque :":"Turn on wake-up over the network. Depending on the brand:","ou":"or","Désactive":"Turn off","s'il y en a : ils coupent la carte réseau pendant la veille.":"if they're there: they cut the network card while the PC sleeps.","Et quand tu n'es pas chez toi ?":"And when you're away from home?","Le paquet de réveil ne sort pas de ton réseau : il ne traverse ni Internet ni la plupart des VPN. Il faut un relais dans la maison. Du plus simple au plus bricolé :":"The wake-up packet doesn't leave your network: it crosses neither the internet nor most VPNs. You need a relay in the house. From the simplest to the most DIY:","Le plus simple":"The simplest","Laisser le PC allumé":"Leave the PC on","Seul l'écran se met en veille. Aucun réglage, mais le PC consomme.":"Only the screen goes to sleep. Nothing to set up, but the PC uses power.","Si ta box le propose":"If your router offers it","Le réveil de la box":"Your router's wake button","Beaucoup de box et de routeurs (FRITZ!Box, Asus, OpenWrt…) ont un bouton « réveiller cet appareil », utilisable de loin.":"Many routers (FRITZ!Box, Asus, OpenWrt…) have a “wake this device” button you can use from afar.","Avec un VPN":"With a VPN","Un appareil toujours allumé":"A device that's always on","Un NAS ou un Raspberry Pi chez toi envoie le paquet :":"A NAS or a Raspberry Pi at home sends the packet:",". Tu t'y connectes par ton VPN.":". You reach it through your VPN.","Bricolé mais fiable":"DIY but reliable","Une prise connectée":"A smart plug","Avec l'option du BIOS « rallumer après une coupure de courant », couper puis remettre la prise démarre le PC.":"With the BIOS option “power on after a power loss”, turning the plug off and on starts the PC.","Une fois le PC réveillé, le jeu à distance passe par un VPN (WireGuard, Tailscale…) : associe le PC par son adresse, par exemple":"Once the PC is awake, remote play works over a VPN (WireGuard, Tailscale…): pair the PC by its address, for example","Quand ça ne marche pas":"When it doesn't work","Le PC n'apparaît pas sur l'autre appareil":"The PC doesn't show up on the other device","Les deux appareils doivent être sur le même réseau. À travers un VPN, la détection ne passe pas :":"Both devices must be on the same network. Over a VPN, discovery doesn't get through:","Si le PC a deux connexions (Ethernet et Wi-Fi), son adresse change selon celle qui est active. Réserve-lui une adresse fixe dans ta box (« bail DHCP statique »).":"If the PC has two connections (Ethernet and Wi-Fi), its address changes with the active one. Reserve it a fixed address in your router (a “static DHCP lease”).","GameUnite dit que le PC n'est pas prêt":"GameUnite says the PC isn't ready","Une des cases de":"One of the tiles in","n'est pas verte. Sur le PC, appuie sur":"isn't green. On the PC, press",": il refait tout.":": it does it all again.","Le PC est allumé mais ne répond pas":"The PC is on but doesn't answer","C'est presque toujours le pare-feu : une fenêtre « Autoriser l'accès ? » fermée sans répondre laisse un blocage.":"It's almost always the firewall: an “Allow access?” window closed without answering leaves a block behind.","le retire.":"removes it.","Si Windows a classé ton réseau en « Public », GameUnite n'accepte que les appareils du même réseau local. Passe-le en « Privé » dans les paramètres réseau de Windows si tu passes par un VPN.":"If Windows filed your network as “Public”, GameUnite only accepts devices from the same local network. Switch it to “Private” in Windows network settings if you go through a VPN.","Le PC me demande le mot de passe de Sunshine ou Apollo":"The PC asks me for the Sunshine or Apollo password","Tu avais installé Sunshine ou Apollo toi-même : GameUnite ne connaît pas son mot de passe. Donne-le une fois, ou tape le code de Moonlight dans la page qu'il t'ouvre (onglet PIN).":"You installed Sunshine or Apollo yourself: GameUnite doesn't know its password. Give it once, or type Moonlight's code in the page it opens for you (PIN tab).","Mot de passe oublié ? Il se change dans la page de Sunshine ou Apollo :":"Forgot the password? You change it in the Sunshine or Apollo page:","« Moonlight pas encore associé », ou Moonlight se ferme aussitôt":"“Moonlight not paired yet”, or Moonlight closes right away","Le PC n'a pas reçu le code de Moonlight à temps. Ouvre Moonlight, choisis ton PC : il affiche un code à quatre chiffres, à taper sur le PC dans la page de Sunshine ou Apollo (onglet PIN).":"The PC didn't get Moonlight's code in time. Open Moonlight and pick your PC: it shows a four-digit code to type on the PC, in the Sunshine or Apollo page (PIN tab).","L'image saccade":"The picture stutters","Branche l'appareil en Ethernet ou mets-le en Wi-Fi 5 GHz. Un CPL lent suffit pour réveiller le PC, pas pour l'image : si le PC a aussi le Wi-Fi, associe-le par l'adresse de sa carte Wi-Fi.":"Plug the device into Ethernet or put it on 5 GHz Wi-Fi. A slow powerline link is enough to wake the PC, not for the picture: if the PC also has Wi-Fi, pair it by its Wi-Fi card's address.","Le PC ne se réveille pas":"The PC doesn't wake up","Vérifie dans l'ordre : le câble Ethernet (ou le CPL) est branché, le PC est en veille et pas éteint, l'option est active dans le BIOS. Hors de chez toi, il faut un relais (voir plus haut).":"Check in this order: the Ethernet cable (or powerline) is plugged in, the PC is asleep and not shut down, the option is on in the BIOS. Away from home, you need a relay (see above).","Les ports utilisés":"The ports used","Utile seulement si tu as un autre pare-feu que celui de Windows.":"Only useful if you have a firewall other than Windows'.","Logiciel":"Program","Ports":"Ports","À quoi ça sert":"What for","Ludothèque partagée, lancement des jeux, association":"Shared library, starting games, pairing","L'image, le son et la manette (47990 : sa page de réglages)":"Picture, sound and controller (47990: its settings page)","Le paquet magique":"The magic packet","Toujours bloqué ?":"Still stuck?","Ouvre une question sur GitHub en disant ce que GameUnite affiche : on cherche avec toi.":"Open a question on GitHub saying what GameUnite shows: we'll look into it with you.","Poser une question sur GitHub":"Ask on GitHub","Fait par Wabfall et les contributeurs de GameUnite · GPL-3.0-or-later":"Made by Wabfall and the GameUnite contributors · GPL-3.0-or-later","Apollo, Sunshine et Moonlight sont des logiciels libres développés par leurs propres équipes ; GameUnite n'y est pas affilié.":"Apollo, Sunshine and Moonlight are free software made by their own teams; GameUnite is not affiliated with them.","Code source":"Source code","Les autres outils du même auteur":"More tools by the same maker","Navigation":"Navigation","GameUnite, l'accueil du site":"GameUnite, the site's home page","Langue":"Language","Couper les sons":"Mute sounds","Menu":"Menu","Jouer à distance avec GameUnite":"Remote play with GameUnite","Le PC qui a les jeux envoie l'image à la télé du salon par Moonlight, sur le réseau local.":"The PC that has the games sends the picture to the living-room TV through Moonlight, on the local network.","Les quatre cases de Partager ce PC":"The four tiles of Share this PC","Jouer à distance · Aide GameUnite":"Remote play · GameUnite help"}},"meta":[{"id":"fr","name":"Français"},{"id":"en","name":"English"}],"site":["fr","en","de","es","it","pt","nl","pl","ru","uk","tr","ja","ko","zh"]}, L = null;
+  function T(fr) { return L && L[fr] || fr; }
+  var nodes = new WeakMap(), ATTRS = ["aria-label", "alt", "title"];
+  function walk() {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode && /^(SCRIPT|STYLE|OPTION|SELECT)$/.test(n.parentNode.nodeName) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
+    var n; while ((n = w.nextNode())) {
+      if (n.nodeType === 3) { var fr = nodes.get(n); if (fr === undefined) { fr = n.nodeValue; nodes.set(n, fr); } var core = fr.trim(); if (core) n.nodeValue = fr.replace(core, T(core)); }
+      else ATTRS.forEach(function (a) { var k = "fr" + a.replace(/-/g, ""), v = n.getAttribute(a); if (v === null) return; if (!n.dataset[k]) n.dataset[k] = v; n.setAttribute(a, T(n.dataset[k])); });
+    }
+    document.title = T(I18N.title);
+  }
+  var sel = $("langSel");
+  I18N.meta.forEach(function (m) { var o = document.createElement("option"); o.value = m.id; o.textContent = m.name; o.lang = m.id; sel.appendChild(o); });
+  function setLang(id, keep) {
+    if (!I18N.langs[id] && id !== "fr") id = "en";
+    L = id === "fr" ? null : I18N.langs[id]; sel.value = id; document.documentElement.lang = id; $("langCode").textContent = id.toUpperCase();
+    if (!keep) try { localStorage.setItem("gu-lang", id); } catch (e) {}
+    walk(); paintSound();
+  }
+  sel.addEventListener("change", function () { setLang(sel.value); blip(600); });
+  var start = ""; try { start = localStorage.getItem("gu-lang") || ""; } catch (e) {}
+  if (!start) start = (navigator.language || "fr").toLowerCase().slice(0, 2);
+  var only = start !== "fr" && !I18N.langs[start];
+  // a language the site has but not this page yet: shown in English, the visitor's choice kept for the rest of the site
+  setLang(start, only);
+  if (only && I18N.site.indexOf(start) >= 0) say("This help page isn't translated into your language yet: here it is in English.");
+  spy();
+})();
+</script>
+</body>
+</html>
