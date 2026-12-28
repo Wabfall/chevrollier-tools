@@ -487,12 +487,14 @@ section.block.band + section.block.band { margin-top: 0; }
 .arow h4 small { color: var(--muted); font-weight: 400; font-size: 12px; }
 .arow h4 .chipc.new { color: var(--amber); border-color: rgba(217,178,58,.5); }
 .arow h4 .chipc { font: 600 9.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); border: 1px solid rgba(79,195,201,.45); padding: 3px 6px; border-radius: 999px; }
-.acovs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 6px; margin: -4px -2px 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.acovs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 6px; margin: -4px -2px 0; scroll-padding: 0 32px 0 2px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
 .acovs::-webkit-scrollbar { display: none; }
 .acov { flex: none; width: 78px; display: grid; gap: 4px; }
 .acov .cover { width: 100%; border-radius: 8px; cursor: pointer; }
 .acov .cover > span { font-size: 10.5px; left: 6px; right: 6px; bottom: 6px; }
 .acov .cover.on { transform: scale(1.06); box-shadow: 0 0 0 2px var(--text), 0 10px 24px rgba(0,0,0,.5); }
+/* the ring is inside the cover: the row cuts what goes past it */
+.acov .cover:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; box-shadow: 0 0 0 2px var(--text); }
 .acov.owned .cover { filter: saturate(.55) brightness(.72); }
 .acov .dl { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 50%; background: rgba(11,12,16,.8); display: grid; place-items: center; z-index: 2; }
 .acov .dl svg { width: 10px; height: 10px; stroke: #fff; fill: none; stroke-width: 2.5; }
@@ -850,6 +852,7 @@ section.block.band + section.block.band { margin-top: 0; }
 /* Streaming, revisited */
 .rlab { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; color: #c9ccd4; }
 .rzz { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2cqw; color: #5b5f6b; font-size: 5cqw; transition: opacity .4s; }
+.rzz span { color: var(--muted); }
 .rzz svg { width: 12cqw; height: 12cqw; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .rpc:not(.sleep) .rzz { opacity: 0; }
 .rflow i { height: 3px; }
@@ -903,7 +906,7 @@ section.block.band + section.block.band { margin-top: 0; }
 .hhero .rdemo { box-shadow: 0 50px 140px -40px rgba(139,92,246,.6), 0 30px 60px -24px rgba(0,0,0,.8); }
 .hhero .rdemo { grid-template-columns: minmax(0, .85fr) 90px minmax(0, 1.25fr); }
 @media (max-width: 560px) { .hhero .rdemo { grid-template-columns: minmax(0, 1fr); gap: 14px; } }
-.hhero .rpcui { gap: 3.4cqw; }
+.hhero .rpcui { gap: 3cqw; line-height: 1.25; }
 .hhero .rpcui .tick { display: flex; gap: 2cqw; align-items: center; }
 .hhero .rpcui .tick::before { content: ""; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--green); flex: none; }
 .rlib .rrow .cover { box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
