@@ -492,12 +492,14 @@ section.block.band + section.block.band { margin-top: 0; }
 .arow h4 small { color: var(--muted); font-weight: 400; font-size: 12px; }
 .arow h4 .chipc.new { color: var(--amber); border-color: rgba(217,178,58,.5); }
 .arow h4 .chipc { font: 600 9.5px/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--teal); border: 1px solid rgba(79,195,201,.45); padding: 3px 6px; border-radius: 999px; }
-.acovs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 6px; margin: -4px -2px 0; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.acovs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 4px 2px 6px; margin: -4px -2px 0; scroll-padding: 0 32px 0 2px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
 .acovs::-webkit-scrollbar { display: none; }
 .acov { flex: none; width: 78px; display: grid; gap: 4px; }
 .acov .cover { width: 100%; border-radius: 8px; cursor: pointer; }
 .acov .cover > span { font-size: 10.5px; left: 6px; right: 6px; bottom: 6px; }
 .acov .cover.on { transform: scale(1.06); box-shadow: 0 0 0 2px var(--text), 0 10px 24px rgba(0,0,0,.5); }
+/* the ring is inside the cover: the row cuts what goes past it */
+.acov .cover:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; box-shadow: 0 0 0 2px var(--text); }
 .acov.owned .cover { filter: saturate(.55) brightness(.72); }
 .acov .dl { position: absolute; top: 5px; right: 5px; width: 18px; height: 18px; border-radius: 50%; background: rgba(11,12,16,.8); display: grid; place-items: center; z-index: 2; }
 .acov .dl svg { width: 10px; height: 10px; stroke: #fff; fill: none; stroke-width: 2.5; }
@@ -855,6 +857,7 @@ section.block.band + section.block.band { margin-top: 0; }
 /* Streaming, revisited */
 .rlab { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; color: #c9ccd4; }
 .rzz { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 2cqw; color: #5b5f6b; font-size: 5cqw; transition: opacity .4s; }
+.rzz span { color: var(--muted); }
 .rzz svg { width: 12cqw; height: 12cqw; fill: none; stroke: currentColor; stroke-width: 1.6; }
 .rpc:not(.sleep) .rzz { opacity: 0; }
 .rflow i { height: 3px; }
@@ -1470,12 +1473,41 @@ section.block.band + section.block.band { margin-top: 0; }
   }
   function acov(g, withSrc) {
     var w = document.createElement("div"); w.className = "acov" + (g.inst ? "" : " owned") + (fresh[g.t] ? " new" : "");
-    var wr = document.createElement("div"); wr.className = "wrapc"; var c = cover(g.t); if (focus && focus.t === g.t) c.classList.add("on"); wr.appendChild(c);
+    var wr = document.createElement("div"); wr.className = "wrapc"; var c = cover(g.t); c.setAttribute("role", "button"); c.tabIndex = -1; if (focus && focus.t === g.t) { c.classList.add("on"); c.setAttribute("aria-current", "true"); } wr.appendChild(c);
     if (!g.inst) { var d = document.createElement("span"); d.className = "dl"; d.title = "Possédé, pas installé"; d.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>'; wr.appendChild(d); }
     w.appendChild(wr);
     if (withSrc) { var sm = document.createElement("small"); sm.textContent = srcLabel(g); w.appendChild(sm); }
-    c.addEventListener("click", function () { focus = g; blip(520); if (view === "home") renderApp(); else { renderApp(); toastApp((g.inst ? "Jouer à " : "Installer ") + g.t + " · " + srcLabel(g)); } });
+    c.addEventListener("click", function () { focus = g; blip(520); renderApp(); if (view !== "home") toastApp((g.inst ? "Jouer à " : "Installer ") + g.t + " · " + srcLabel(g)); });
     return w;
+  }
+  // The library is drawn again at each change: a row stays where it was scrolled, and the keyboard stays on its cover.
+  function rowsOf() { return [].slice.call(aview.querySelectorAll("[data-covers]")); }
+  function coversOf(el) { return [].slice.call(el.querySelectorAll(".cover")); }
+  function keepPlace() {
+    var a = document.activeElement, on = a && aview.contains(a) && a.closest("[data-covers]"), left = {}; rowsOf().forEach(function (r) { left[r.dataset.covers] = r.scrollLeft; });
+    var key = on && on.dataset.covers, name = on && a.textContent, i = on ? coversOf(on).indexOf(a) : -1;
+    return function () {
+      rowsOf().forEach(function (r) {
+        r.scrollLeft = left[r.dataset.covers] || 0; if (i < 0 || r.dataset.covers !== key) return;
+        var all = coversOf(r), c = all.filter(function (x) { return x.textContent === name; })[0] || all[i]; if (c) goTo(r, c);
+      });
+    };
+  }
+  function goTo(el, c) { stopOn(el, c); c.focus({ preventScroll: true }); if (c.matches(":focus-visible")) c.scrollIntoView({ block: "nearest", inline: "nearest" }); }
+  // One Tab stop for each row of covers; the arrows go from one cover to the next, Enter or Space chooses it.
+  function stopOn(el, c) { coversOf(el).forEach(function (x) { x.tabIndex = x === c ? 0 : -1; }); }
+  function byKeys(el, key) {
+    var first = el.querySelector(".cover.on") || el.querySelector(".cover"); if (first) stopOn(el, first);
+    if (el.dataset.covers) return; el.dataset.covers = key;
+    el.addEventListener("keydown", function (e) {
+      var all = coversOf(el), i = all.indexOf(e.target), to; if (i < 0 || e.altKey || e.metaKey || e.ctrlKey) return;
+      if (e.key === "Enter" || e.key === " ") e.target.click();
+      else if (e.key === "ArrowRight" || e.key === "ArrowLeft" || e.key === "Home" || e.key === "End") {
+        to = all[e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : Math.max(0, Math.min(all.length - 1, i + (e.key === "ArrowRight" ? 1 : -1)))];
+        goTo(el, to);
+      } else return;
+      e.preventDefault(); e.stopPropagation();
+    });
   }
   function mkRow(title, list, opts) {
     opts = opts || {}; if (!list.length) return null;
@@ -1483,11 +1515,12 @@ section.block.band + section.block.band { margin-top: 0; }
     var h = document.createElement("h4"); var sp = document.createElement("span"); sp.textContent = title; h.appendChild(sp);
     if (opts.chip) { var ch = document.createElement("span"); ch.className = "chipc"; ch.textContent = opts.chip; h.appendChild(ch); }
     var toI = list.filter(function (g) { return !g.inst; }).length; var sm = document.createElement("small"); sm.textContent = (list.length + " jeu" + (list.length > 1 ? "x" : "")) + (opts.sub ? " · " + opts.sub : toI && !opts.noInst ? " · " + toI + " à installer" : ""); h.appendChild(sm); r.appendChild(h);
-    var cv = document.createElement("div"); cv.className = "acovs"; list.forEach(function (g) { cv.appendChild(acov(g, opts.src)); }); r.appendChild(cv);
+    var cv = document.createElement("div"); cv.className = "acovs"; cv.setAttribute("role", "group"); cv.setAttribute("aria-label", title); list.forEach(function (g) { cv.appendChild(acov(g, opts.src)); }); byKeys(cv, title); r.appendChild(cv);
     return r;
   }
   function setBg(g) { app.style.setProperty("--abg", g ? "radial-gradient(60% 70% at 82% 8%, " + PAL[hash(g.t) % PAL.length][0] + "55, transparent 70%), radial-gradient(40% 50% at 20% 0%, " + PAL[(hash(g.t) >>> 3) % PAL.length][0] + "22, transparent 70%)" : ""); }
-  function renderApp() {
+  function renderApp() { var back = keepPlace(); drawApp(); back(); }
+  function drawApp() {
     var G = allGames(); aview.innerHTML = "";
     if (focus && !G.some(function (g) { return g.t === focus.t; })) focus = null;
     var recent = G.filter(function (g) { return g.played !== null && g.played !== undefined; }).sort(function (a, b) { return a.played - b.played; });
@@ -1540,7 +1573,7 @@ section.block.band + section.block.band { margin-top: 0; }
         var L = q === "multijoueur" ? G.filter(function (g) { return g.pl > 1; }) : q === "derniers joués" ? G.filter(function (g) { return g.played !== null && g.played !== undefined; }) : G.filter(function (g) { return (g.t + " " + g.sys + " " + g.src.n).toLowerCase().indexOf(q) >= 0; });
         var srcN = {}; L.forEach(function (g) { srcN[g.src.id] = 1; });
         var h = document.createElement("p"); h.className = "hint"; h.style.flexBasis = "100%"; h.textContent = L.length + " résultat" + (L.length > 1 ? "s" : "") + " dans " + Object.keys(srcN).length + " source" + (Object.keys(srcN).length > 1 ? "s" : ""); res.appendChild(h);
-        L.forEach(function (g) { res.appendChild(acov(g, true)); });
+        L.forEach(function (g) { res.appendChild(acov(g, true)); }); byKeys(res, "res");
       }
       inp.addEventListener("input", function () { query = inp.value; results(); });
       aview.appendChild(box); results(); if (focusSearch) { focusSearch = false; try { inp.focus({ preventScroll: true }); } catch (e) {} }
