@@ -150,7 +150,7 @@ nav.top .menu .x { display: none; } nav.top.open .menu .x { display: block; } na
 .devices figcaption .beta { margin-left: 2px; }
 @media (max-width: 560px) { .devices { padding-left: 18px; padding-bottom: 66px; } .dphone { width: 46%; } .devices figcaption { left: 50%; right: auto; flex-direction: column; gap: 6px; transform: none; } }
 .hero .what { font: 700 clamp(18px, 1.75vw, 22px)/1.35 var(--display); letter-spacing: -0.01em; color: var(--text); max-width: 560px; }
-.hero .content { position: relative; padding-block: clamp(32px, 5vh, 64px) clamp(28px, 4vh, 44px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vh, 44px); min-width: 0; }
+.hero .content { position: relative; width: 100%; padding-block: clamp(32px, 5vh, 64px) clamp(28px, 4vh, 44px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vh, 44px); min-width: 0; }
 .hero .info { display: grid; gap: 16px; align-content: center; min-width: 0; }
 .hero .info .desc { max-width: 620px; }
 .hero .foot { text-wrap: balance; max-width: 560px; }
@@ -167,9 +167,9 @@ nav.top .menu .x { display: none; } nav.top.open .menu .x { display: block; } na
 .hero .ctas, .notify .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
 .hero .foot { font-size: 13px; color: var(--muted); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* The page's first text is in its own language, its menu in French: a visitor who reads another one sees them once they are
-   translated (after 3 s in any case). */
-.menu-later nav.top, .other nav.top, .other #info { visibility: hidden; animation: shown 0s 3s forwards; }
+/* A visitor of the root who reads another language is on the way to its page (scripts/landing.mjs): nothing shows meanwhile
+   (3 s at most). */
+.other nav.top, .other main { visibility: hidden; animation: shown 0s 3s forwards; }
 @keyframes shown { to { visibility: visible; } }
 .swap { animation: swap .35s var(--ease); }
 @keyframes swap { from { opacity: 0; transform: translateY(10px); } }
@@ -179,6 +179,8 @@ nav.top .menu .x { display: none; } nav.top.open .menu .x { display: block; } na
 @media (hover: none), (max-width: 700px) { .rowhead .bar { display: none; } }
 .row { display: flex; gap: clamp(10px, 1.4vw, 18px); overflow-x: auto; padding: 16px calc(50vw - 50% + 8px) 18px 8px; margin: -4px calc(50% - 50vw) 0 -8px; scroll-padding-left: 8px; scroll-snap-type: x proximity; scrollbar-width: none; }
 .row::-webkit-scrollbar { display: none; }
+/* The cards come with the script: their place is kept meanwhile, so that nothing below moves. */
+.row:empty::before { content: ""; flex: none; width: clamp(118px, 12.5vw, 172px); aspect-ratio: 3 / 4; }
 .row:focus-visible { outline: none; } .row:focus-visible .cover.on { outline: 2px solid var(--accent); outline-offset: 5px; }
 .cover { flex: none; width: clamp(118px, 12.5vw, 172px); aspect-ratio: 3 / 4; border-radius: 12px; position: relative; overflow: hidden; cursor: pointer; border: 0; padding: 0; scroll-snap-align: start; background-size: cover;
   transition: transform .18s var(--ease), box-shadow .18s var(--ease); box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
