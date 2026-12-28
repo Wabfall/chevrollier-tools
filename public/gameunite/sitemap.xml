@@ -1,16 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://gameunite.app/</loc>
-    <lastmod>2026-12-27</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://gameunite.app/en/</loc>
-    <changefreq>weekly</changefreq>
-  </url>
-  <url>
-    <loc>https://gameunite.app/remote/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
+  <url><loc>https://gameunite.app/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/fr/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/de/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/es/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/it/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/pt/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/nl/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/pl/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/ru/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/uk/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/tr/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/ja/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/ko/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/zh/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://gameunite.app/remote/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
