@@ -71,6 +71,24 @@
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/jetbrains-mono-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/jetbrains-mono-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(/assets/fonts/jetbrains-mono-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* While they load, the system's font takes their place, set to the same width (measured on the site's own texts), so that no line
+   breaks elsewhere when they arrive: Arial on Windows, macOS and iOS, Roboto on Android. Letters only: signs stay the system's. */
+@font-face { font-family: "Inter Arial"; font-style: normal; font-weight: 400 500; src: local("Arial"), local("ArialMT"); size-adjust: 105.9%; unicode-range: U+0020-024F, U+2010-2027; }
+@font-face { font-family: "Inter Arial"; font-style: normal; font-weight: 400 500; src: local("Arial"), local("ArialMT"); size-adjust: 104.2%; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Inter Arial"; font-style: normal; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 100.6%; unicode-range: U+0020-024F, U+2010-2027; }
+@font-face { font-family: "Inter Arial"; font-style: normal; font-weight: 600; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 98.7%; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Inter Roboto"; font-style: normal; font-weight: 400 500; src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular"); size-adjust: 107.5%; unicode-range: U+0020-024F, U+2010-2027; }
+@font-face { font-family: "Inter Roboto"; font-style: normal; font-weight: 400 500; src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular"); size-adjust: 104.1%; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Inter Roboto"; font-style: normal; font-weight: 600; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 107.7%; unicode-range: U+0020-024F, U+2010-2027; }
+@font-face { font-family: "Inter Roboto"; font-style: normal; font-weight: 600; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 104.3%; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Tight Arial"; font-style: normal; font-weight: 700 800; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 94.9%; unicode-range: U+0020-024F, U+2010-2027; }
+@font-face { font-family: "Tight Arial"; font-style: normal; font-weight: 700 800; src: local("Arial Bold"), local("Arial-BoldMT"); size-adjust: 94.1%; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Tight Arial"; font-style: italic; font-weight: 900; src: local("Arial Bold Italic"), local("Arial-BoldItalicMT"); size-adjust: 99.1%; unicode-range: U+0020-024F, U+2010-2027; }
+@font-face { font-family: "Tight Arial"; font-style: italic; font-weight: 900; src: local("Arial Bold Italic"), local("Arial-BoldItalicMT"); size-adjust: 93.0%; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Tight Roboto"; font-style: normal; font-weight: 700 800; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 101.6%; unicode-range: U+0020-024F, U+2010-2027; }
+@font-face { font-family: "Tight Roboto"; font-style: normal; font-weight: 700 800; src: local("Roboto Bold"), local("Roboto-Bold"); size-adjust: 99.5%; unicode-range: U+0400-04FF; }
+@font-face { font-family: "Tight Roboto"; font-style: italic; font-weight: 900; src: local("Roboto Bold Italic"), local("Roboto-BoldItalic"); size-adjust: 105.6%; unicode-range: U+0020-024F, U+2010-2027; }
+@font-face { font-family: "Tight Roboto"; font-style: italic; font-weight: 900; src: local("Roboto Bold Italic"), local("Roboto-BoldItalic"); size-adjust: 102.4%; unicode-range: U+0400-04FF; }
 </style>
 </head>
 <body>
@@ -83,7 +101,7 @@
   --text: #f4f5f7; --muted: #a3a7b3; --line: rgba(244,245,247,.1);
   --violet-deep: #1c1730; --violet: #57289a; --accent: #8b5cf6;
   --teal: #4fc3c9; --sky: #5aa9e6; --magenta: #c04fbf; --amber: #d9b23a; --green: #45b26b; --fav: #ff5a6e;
-  --display: "Inter Tight", Inter, system-ui, sans-serif; --body: Inter, system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --display: "Inter Tight", "Tight Arial", "Tight Roboto", Inter, system-ui, sans-serif; --body: Inter, "Inter Arial", "Inter Roboto", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
   --ease: cubic-bezier(.2,.8,.2,1); --nav: 60px;
   color-scheme: dark;
 }
@@ -174,6 +192,8 @@ nav.top .menu .x { display: none; } nav.top.open .menu .x { display: block; } na
 @media (max-width: 560px) { .devices { padding-left: 18px; padding-bottom: 66px; } .dphone { width: 46%; } .devices figcaption { left: 50%; right: auto; flex-direction: column; gap: 6px; transform: none; } }
 .hero .what { font: 700 clamp(18px, 1.75vw, 22px)/1.35 var(--display); letter-spacing: -0.01em; color: var(--text); max-width: 560px; }
 .hero .content { position: relative; width: 100%; padding-block: clamp(32px, 5vh, 64px) clamp(28px, 4vh, 44px); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vh, 44px); min-width: 0; }
+/* The first screen shows once its cards' place is known: the page may arrive in pieces, and one would push the other. */
+.hero .cards:not(:has(#row)) { visibility: hidden; }
 .hero .info { display: grid; gap: 16px; align-content: center; min-width: 0; }
 .hero .info .desc { max-width: 620px; }
 .hero .foot { text-wrap: balance; max-width: 560px; }
@@ -888,7 +908,7 @@ section.block.band + section.block.band { margin-top: 0; }
 <section class="hero" id="top" tabindex="-1" aria-label="GameUnite, la app: su pantalla de inicio, jugable">
   <div class="layer" id="bgA"></div><div class="layer" id="bgB" style="opacity:0"></div>
   <div class="scrim"></div>
-  <div class="wrap content">
+  <div class="wrap content cards">
     <div class="htop">
       <div class="info" id="info"><div class="eyebrow"><span class="chip"><i></i>Beta pública · 0.5.0-rc.11</span></div><h1>Todos tus juegos. <span>Un solo sofá.<i class="dots big" aria-hidden="true"><b></b><b></b><b></b><b></b></i></span></h1><p class="what">Una app gratuita para Windows, macOS, Linux y Android que reúne todos tus juegos, se instala en pocos clics y lo configura todo por ti.</p><p class="desc">Steam, Epic, GOG, tus otros lanzadores y tu colección retro en una sola biblioteca. Con mando en la tele, o con teclado y ratón en tu escritorio.</p><div class="ctas"><a class="btn primary" href="#notify">Muy pronto</a><a class="btn" href="#video">▶ Ver el recorrido de 60 segundos</a></div><p class="foot">Código abierto · Sin cuenta · Sin anuncios</p></div>
       <figure class="devices" aria-label="Capturas de la app GameUnite en una tele y en Android">
