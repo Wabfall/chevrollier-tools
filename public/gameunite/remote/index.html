@@ -19,8 +19,40 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>img { max-width: 100%; }</style>
 <title>Jouer à distance · Aide GameUnite</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,700;0,800;1,900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/inter-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/inter-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/inter-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/inter-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/inter-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/inter-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/inter-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url(../assets/fonts/inter-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Tight"; font-style: italic; font-weight: 900; font-display: swap; src: url(../assets/fonts/inter-tight-italic-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Inter Tight"; font-style: italic; font-weight: 900; font-display: swap; src: url(../assets/fonts/inter-tight-italic-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter Tight"; font-style: italic; font-weight: 900; font-display: swap; src: url(../assets/fonts/inter-tight-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Tight"; font-style: italic; font-weight: 900; font-display: swap; src: url(../assets/fonts/inter-tight-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/inter-tight-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 800; font-display: swap; src: url(../assets/fonts/inter-tight-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/inter-tight-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 800; font-display: swap; src: url(../assets/fonts/inter-tight-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/inter-tight-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 800; font-display: swap; src: url(../assets/fonts/inter-tight-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 700; font-display: swap; src: url(../assets/fonts/inter-tight-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 800; font-display: swap; src: url(../assets/fonts/inter-tight-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/jetbrains-mono-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/jetbrains-mono-cyrillic-ext.woff2) format("woff2"); unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/jetbrains-mono-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/jetbrains-mono-cyrillic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/jetbrains-mono-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/jetbrains-mono-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(../assets/fonts/jetbrains-mono-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(../assets/fonts/jetbrains-mono-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
 <style>
 /* Layout: the app's dark "salon". The page opens as the launcher itself, then each section is a playable proof. */
 :root {
@@ -33,7 +65,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav) + env(safe-area-inset-top, 0px)); }
 body { background: var(--ink); color: var(--text); font: 16px/1.6 var(--body); margin: 0; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 .wrap { max-width: 1160px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
@@ -94,7 +126,7 @@ nav.top .menu .x { display: none; } nav.top.open .menu .x { display: block; } na
 .langpick .lcode { display: none; font-weight: 700; letter-spacing: .04em; }
 @media (max-width: 560px) {
   .langpick .lcode { display: inline; }
-  .langpick select { position: absolute; inset: 0; width: 100%; max-width: none !important; opacity: 0; cursor: pointer; }
+  .langpick select { position: absolute; inset: 0; width: 100%; max-width: none !important; opacity: 0; cursor: pointer; }
 }
 
 /* ---------- Hero = the launcher ---------- */
@@ -134,6 +166,11 @@ nav.top .menu .x { display: none; } nav.top.open .menu .x { display: block; } na
 .hero .pills span { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: rgba(42,44,54,.7); border: 1px solid var(--line); }
 .hero .ctas, .notify .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
 .hero .foot { font-size: 13px; color: var(--muted); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The page's first text is in its own language, its menu in French: a visitor who reads another one sees them once they are
+   translated (after 3 s in any case). */
+.menu-later nav.top, .other nav.top, .other #info { visibility: hidden; animation: shown 0s 3s forwards; }
+@keyframes shown { to { visibility: visible; } }
 .swap { animation: swap .35s var(--ease); }
 @keyframes swap { from { opacity: 0; transform: translateY(10px); } }
 .rowhead { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap; margin-bottom: 2px; padding-top: 6px; }
@@ -142,6 +179,7 @@ nav.top .menu .x { display: none; } nav.top.open .menu .x { display: block; } na
 @media (hover: none), (max-width: 700px) { .rowhead .bar { display: none; } }
 .row { display: flex; gap: clamp(10px, 1.4vw, 18px); overflow-x: auto; padding: 16px calc(50vw - 50% + 8px) 18px 8px; margin: -4px calc(50% - 50vw) 0 -8px; scroll-padding-left: 8px; scroll-snap-type: x proximity; scrollbar-width: none; }
 .row::-webkit-scrollbar { display: none; }
+.row:focus-visible { outline: none; } .row:focus-visible .cover.on { outline: 2px solid var(--accent); outline-offset: 5px; }
 .cover { flex: none; width: clamp(118px, 12.5vw, 172px); aspect-ratio: 3 / 4; border-radius: 12px; position: relative; overflow: hidden; cursor: pointer; border: 0; padding: 0; scroll-snap-align: start; background-size: cover;
   transition: transform .18s var(--ease), box-shadow .18s var(--ease); box-shadow: 0 0 0 1px rgba(255,255,255,.08); }
 .cover.drawn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -152,7 +190,7 @@ nav.top .menu .x { display: none; } nav.top.open .menu .x { display: block; } na
 .row.auto .cover.on::after { animation: tick var(--tick, 6500ms) linear forwards; }
 @keyframes tick { to { width: 100%; } }
 .gpage { position: absolute; inset: 0; z-index: 5; background: rgba(11,12,16,.62); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); display: grid; place-items: center; padding: 24px max(20px, env(safe-area-inset-left, 0px)); }
-.gpage[hidden] { display: none !important; }
+.gpage[hidden] { display: none !important; }
 .gpage .in { width: min(1000px, 100%); display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: start; }
 .gpage .cover { width: 100%; cursor: default; transform: none; }
 .gpage .cover > span { font-size: 26px; left: 18px; bottom: 18px; }
@@ -326,7 +364,7 @@ section.block.band { position: relative; isolation: isolate; color: #0b0c10; mar
 .band::before { content: ""; position: absolute; inset: 0 calc(50% - 50vw); background: var(--bandc); z-index: -1; }
 section.block.band + section.block.band { margin-top: 0; }
 .band .kicker { color: #0b0c10; }
-.band .head p, .band .reg, .band .chips h3, .band .chips > p.hint { color: rgba(11,12,16,.8) !important; }
+.band .head p, .band .reg, .band .chips h3, .band .chips > p.hint { color: rgba(11,12,16,.8) !important; }
 .band .reg b { color: #0b0c10; }
 .band > .head code { color: #0b0c10; background: rgba(255,255,255,.35); padding: 1px 5px; border-radius: 4px; }
 
@@ -798,14 +836,14 @@ section.block.band + section.block.band { margin-top: 0; }
 
 
 /* CJK: big italic display titles wrap mid-word at Latin sizes */
-:lang(ja) .hero h1, :lang(zh) .hero h1, :lang(ko) .hero h1 { font-size: clamp(30px, 3.5vw, 50px); line-height: 1.12; letter-spacing: 0; }
-:lang(ja) .hero .t2, :lang(zh) .hero .t2, :lang(ko) .hero .t2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15; letter-spacing: 0; }
-:lang(ja) h2, :lang(zh) h2, :lang(ko) h2 { letter-spacing: 0; line-height: 1.15; font-size: clamp(26px, 3.4vw, 46px); }
-:lang(ko) .hero h1, :lang(ko) h2, :lang(ko) .hero .t2 { word-break: keep-all; }
+:lang(ja) .hero h1, :lang(zh) .hero h1, :lang(ko) .hero h1 { font-size: clamp(30px, 3.5vw, 50px); line-height: 1.12; letter-spacing: 0; }
+:lang(ja) .hero .t2, :lang(zh) .hero .t2, :lang(ko) .hero .t2 { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.15; letter-spacing: 0; }
+:lang(ja) h2, :lang(zh) h2, :lang(ko) h2 { letter-spacing: 0; line-height: 1.15; font-size: clamp(26px, 3.4vw, 46px); }
+:lang(ko) .hero h1, :lang(ko) h2, :lang(ko) .hero .t2 { word-break: keep-all; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
   .story { height: auto; } .story .pin { position: static; height: auto; } .story .scene { height: 420px; } .story .prog { display: none; }
 }
 
@@ -910,9 +948,9 @@ section.block.band + section.block.band { margin-top: 0; }
 .back { display: inline-flex; gap: 8px; align-items: center; color: var(--muted); text-decoration: none; font-size: 14px; }
 .back:hover { color: var(--text); }
 /* CJK: the big italic title wraps mid-word at Latin sizes (as the landing's hero) */
-:lang(ja) .hhero h1, :lang(zh) .hhero h1, :lang(ko) .hhero h1 { font-size: clamp(30px, 3.5vw, 50px); line-height: 1.12; letter-spacing: 0; }
+:lang(ja) .hhero h1, :lang(zh) .hhero h1, :lang(ko) .hhero h1 { font-size: clamp(30px, 3.5vw, 50px); line-height: 1.12; letter-spacing: 0; }
 :lang(ko) .hhero h1 { word-break: keep-all; }
-:lang(ja) .hhero h1, :lang(zh) .hhero h1 { word-break: auto-phrase; }
+:lang(ja) .hhero h1, :lang(zh) .hhero h1 { word-break: auto-phrase; }
 .hhero .rflow span { white-space: normal; text-align: center; max-width: 100%; }
 </style>
 </head>
