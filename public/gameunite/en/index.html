@@ -728,7 +728,7 @@ section.block.band + section.block.band { margin-top: 0; }
 .zv { color: var(--text); }
 /* 3 */
 .zc { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 28px 60px -24px rgba(11,12,16,.55); container-type: inline-size; background: #000; }
-.zc img { display: block; width: 100%; height: auto; }
+.zc img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .zcl { position: absolute; inset: 0; width: 100%; height: 100%; }
 .zcl path { stroke: var(--amber); stroke-width: 2; fill: none; stroke-dasharray: 4 5; }
 .zcm { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--amber); color: #0b0c10; font: 800 12px/22px var(--body); text-align: center; box-shadow: 0 0 0 4px rgba(217,178,58,.3); }
@@ -1817,7 +1817,8 @@ section.block.band + section.block.band { margin-top: 0; }
       var meta = I18N.meta.filter(function (m) { return m.id === id; })[0];
       if (!quiet && meta.beta) say(tr("Traduction automatique en bêta : pas encore relue par une personne qui parle cette langue."));
     }
-    sel.addEventListener("change", function () { setLang(sel.value); blip(600); });
+    // The server reads this choice at the bare address, before the browser's language.
+    sel.addEventListener("change", function () { if (ROOT) document.cookie = "gu-lang=" + sel.value + ";path=/;max-age=31536000;samesite=lax;secure"; setLang(sel.value); blip(600); });
     var start = "fr"; try { start = localStorage.getItem("gu-lang") || ""; } catch (e) {}
     if (ROOT) start = HERE; // on the site the address decides (the root sends elsewhere before anything shows)
     if (!start) { var nav = (navigator.language || "fr").toLowerCase().slice(0, 2); start = I18N.meta.some(function (m) { return m.id === nav; }) ? nav : "fr"; }
