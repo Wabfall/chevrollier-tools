@@ -1690,7 +1690,7 @@ section.block.band + section.block.band { margin-top: 0; }
   // ---------- media in the page's language: captures and trailer filmed in each language (MEDIA_LANGS), French otherwise.
   // Every img/video path "/assets/(img|clips)/<id>-<lang>[-<width>].<ext>" follows the page, including nodes built later.
   (function () {
-    var LANGS = ["fr"], RE = /(assets\/(?:img|clips)\/[a-z0-9-]+?)-([a-z]{2})((?:-\d+)?\.(?:jpg|mp4|webm))/g, ATTR = ["src", "poster", "srcset"];
+    var LANGS = ["fr","en","de","es","it","pt","nl","pl","ru","uk","tr","ja","ko","zh"], RE = /(assets\/(?:img|clips)\/[a-z0-9-]+?)-([a-z]{2})((?:-\d+)?\.(?:jpg|mp4|webm))/g, ATTR = ["src", "poster", "srcset"];
     function fix(v, l) { return v.replace(RE, function (m, a, c, b) { return LANGS.indexOf(c) >= 0 ? a + "-" + l + b : m; }); }
     function apply(root) {
       var l = document.documentElement.lang; if (LANGS.indexOf(l) < 0) l = "fr";
